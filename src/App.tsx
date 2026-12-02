@@ -1122,52 +1122,58 @@ const DepartmentCard = ({ dept }: { dept: any; key?: any }) => {
               <span className="block">Piso {dept.floor}</span>
               <span className="text-primary italic font-medium text-2xl block mt-1.5">Unidad {dept.unit}</span>
             </h3>
-            <p className="text-stone-500 font-bold uppercase tracking-[0.25em] text-[10px]">{dept.type}</p>
+            {dept.type && (
+              <p className="text-stone-500 font-bold uppercase tracking-[0.25em] text-[10px]">{dept.type}</p>
+            )}
             {dept.orientation && (
               <p className="text-stone-400 font-medium text-xs mt-1">{dept.orientation}</p>
             )}
           </div>
-          <div className="text-right flex flex-col items-end">
-            <span className="text-[10px] font-black tracking-[0.2em] uppercase text-stone-400 block mb-0.5">Total</span>
-            <span className="text-3xl font-black text-stone-900 tracking-tight block">
-              {dept.supTotal} m²
-            </span>
-          </div>
+          {dept.supTotal && (
+            <div className="text-right flex flex-col items-end">
+              <span className="text-[10px] font-black tracking-[0.2em] uppercase text-stone-400 block mb-0.5">Total</span>
+              <span className="text-3xl font-black text-stone-900 tracking-tight block">
+                {dept.supTotal} m²
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Breakdown details */}
-        <div className="bg-stone-50/80 rounded-2xl p-4 border border-stone-100 mb-6 space-y-2">
-          {dept.supCubiertos && (
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-stone-500 font-medium">Cubiertos:</span>
-              <span className="text-stone-900 font-bold">{dept.supCubiertos} m²</span>
-            </div>
-          )}
-          {dept.supExclusivos && (
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-stone-500 font-medium">Exclusivos:</span>
-              <span className="text-stone-900 font-bold">{dept.supExclusivos} m²</span>
-            </div>
-          )}
-          {dept.supBalcon && (
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-stone-500 font-medium">Balcón:</span>
-              <span className="text-stone-900 font-bold">{dept.supBalcon} m²</span>
-            </div>
-          )}
-          {dept.supPatio && (
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-stone-500 font-medium">Patio:</span>
-              <span className="text-stone-900 font-bold">{dept.supPatio} m²</span>
-            </div>
-          )}
-          {dept.supTerrazaParrilla && (
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-stone-500 font-medium">Terraza-parrilla:</span>
-              <span className="text-stone-900 font-bold">{dept.supTerrazaParrilla} m²</span>
-            </div>
-          )}
-        </div>
+        {(dept.supCubiertos || dept.supExclusivos || dept.supBalcon || dept.supPatio || dept.supTerrazaParrilla) && (
+          <div className="bg-stone-50/80 rounded-2xl p-4 border border-stone-100 mb-6 space-y-2">
+            {dept.supCubiertos && (
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">Cubiertos:</span>
+                <span className="text-stone-900 font-bold">{dept.supCubiertos} m²</span>
+              </div>
+            )}
+            {dept.supExclusivos && (
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">Exclusivos:</span>
+                <span className="text-stone-900 font-bold">{dept.supExclusivos} m²</span>
+              </div>
+            )}
+            {dept.supBalcon && (
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">Balcón:</span>
+                <span className="text-stone-900 font-bold">{dept.supBalcon} m²</span>
+              </div>
+            )}
+            {dept.supPatio && (
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">Patio:</span>
+                <span className="text-stone-900 font-bold">{dept.supPatio} m²</span>
+              </div>
+            )}
+            {dept.supTerrazaParrilla && (
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">Terraza-parrilla:</span>
+                <span className="text-stone-900 font-bold">{dept.supTerrazaParrilla} m²</span>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-auto space-y-6">
           <div className="h-px bg-stone-100 w-full" />
@@ -1217,7 +1223,7 @@ const DepartmentsPage = () => {
   });
 
   const buildings = Array.from({ length: 3 }, (_, i) => (i + 7).toString());
-  const types = Array.from(new Set(DEPARTMENTS_LIST.map(d => d.type)));
+  const types = Array.from(new Set(DEPARTMENTS_LIST.map(d => d.type).filter(Boolean)));
   const statuses = Array.from(new Set(DEPARTMENTS_LIST.map(d => d.status)));
 
   return (
@@ -1284,7 +1290,7 @@ const DepartmentsPage = () => {
                 onChange={(e) => setFilterStatus(e.target.value)}
                 className="w-full bg-stone-50 border-none rounded-2xl py-4 px-6 text-stone-900 font-bold appearance-none focus:ring-2 focus:ring-primary/20 outline-none cursor-pointer"
               >
-                <option value="todos">Todos los Estados</option>
+                <option value="todos">Unidades disponibles</option>
                 <option value="terminadas">Unidades terminadas</option>
                 <option value="construccion">Unidades en construcción</option>
               </select>
@@ -1496,19 +1502,6 @@ const DEPARTMENTS_LIST = [
   
   // SEFIROT 8 (M. Rodríguez 1680) - Proyecto con entrega proxima
   { 
-    id: 841, 
-    building: 8, 
-    floor: '04', 
-    unit: '01', 
-    type: 'Monoambiente', 
-    orientation: 'Frente',
-    supTotal: '34,5', 
-    supCubiertos: '30', 
-    supBalcon: '4,5', 
-    status: 'Proyecto con entrega proxima', 
-    image: 'https://i.postimg.cc/J0XQ9bQk/PISO-4MONO-copia.png' 
-  },
-  { 
     id: 861, 
     building: 8, 
     floor: '06', 
@@ -1551,71 +1544,13 @@ const DEPARTMENTS_LIST = [
     image: 'https://i.postimg.cc/nLGLhVYJ/SEF8-EXTERIOR-CONTRAFRENTE-01.jpg' 
   },
   
-  // SEFIROT 7 (Ov. Lagos 1269) - Disponible
+  // SEFIROT 7 (Ov. Lagos 1269) - Disponible (única unidad disponible: 10-02)
   { 
-    id: 711, 
-    building: 7, 
-    floor: '01', 
-    unit: '01', 
-    type: '1 Dormitorio', 
-    orientation: 'Frente/Contrafrente',
-    supTotal: '78,85', 
-    supExclusivos: '50,3', 
-    supBalcon: '7,5', 
-    supPatio: '21,05',
-    status: 'Disponible', 
-    image: 'https://i.postimg.cc/Mp3zFRrk/HALL-INGRESO.jpg' 
-  },
-  { 
-    id: 712, 
-    building: 7, 
-    floor: '01', 
-    unit: '02', 
-    type: '1 Dormitorio', 
-    orientation: 'Contrafrente',
-    supTotal: '89,75', 
-    supExclusivos: '51,5', 
-    supPatio: '38,25',
-    status: 'Disponible', 
-    image: 'https://i.postimg.cc/0N69RQLS/QUINCHO-2.jpg' 
-  },
-  { 
-    id: 762, 
-    building: 7, 
-    floor: '06', 
-    unit: '02', 
-    type: '1 Dormitorio', 
-    orientation: 'Frente/Contrafrente',
-    supTotal: '50,7', 
-    supExclusivos: '45,8', 
-    supBalcon: '4,9', 
-    status: 'Disponible', 
-    image: 'https://i.postimg.cc/gks483zR/IMG-20250530-WA0084.jpg' 
-  },
-  { 
-    id: 791, 
-    building: 7, 
-    floor: '09', 
-    unit: '01', 
-    type: '2 Dormitorios', 
-    orientation: 'Frente/Contrafrente',
-    supTotal: '100', 
-    supExclusivos: '77,2', 
-    supBalcon: '7,5', 
-    supPatio: '15,3',
-    status: 'Disponible', 
-    image: 'https://i.postimg.cc/FK2N9v4c/PILETA.png' 
-  },
-  { 
-    id: 7101, 
+    id: 7102, 
     building: 7, 
     floor: '10', 
-    unit: '01', 
-    type: '2 Dormitorios', 
-    orientation: 'Frente',
-    supTotal: '93,3', 
-    supExclusivos: '74,6', 
-    supBalcon: '18,7', 
+    unit: '02', 
+    type: '', // Completar tipología exacta si corresponde
     status: 'Disponible', 
     image: 'https://i.postimg.cc/GpZdcRCp/Whats-App-Image-2026-04-22-at-15-11-49.jpg' 
   },
@@ -1754,8 +1689,7 @@ const PROJECTS_LIST = [
     title: "Sefirot 8",
     address: "RODRIGUEZ 1680",
     category: "Desarrollo Inmobiliario",
-    badge: "AVANCES DE OBRA",
-    percentage: "80%",
+    badge: "EN CONSTRUCCIÓN",
     mainImage: "https://i.postimg.cc/HLFsYw2L/Generated-Image-May-24-2026-6-07PM.png",
     description: "Exclusividad y diseño de autor. A pasos de los principales parques de la ciudad, SEF 8 propone una arquitectura abierta y luminosa. Cada unidad refleja nuestro compromiso con las terminaciones de lujo y la optimización de los espacios comunes.",
     gallery: [
@@ -1776,8 +1710,7 @@ const PROJECTS_LIST = [
     title: "Sefirot 9",
     address: "MONTEVIDEO 1876",
     category: "Desarrollo Inmobiliario",
-    badge: "AVANCES DE OBRA",
-    percentage: "5%",
+    badge: "EN CONSTRUCCIÓN",
     mainImage: "https://i.postimg.cc/8CZVY7Bq/QUINCHO-2.png",
     description: "Tu refugio en el centro de Rosario. Una propuesta que prioriza la intimidad y el confort. Con una ubicación estratégica cerca de facultades y centros comerciales, este edificio equilibra la funcionalidad con el sello estético característico de Sefirot.",
     gallery: [
@@ -1792,6 +1725,22 @@ const PROJECTS_LIST = [
       "https://i.postimg.cc/Wb6GgpYR/QUINCHO-1.png",
       "https://i.postimg.cc/kXFQKMY3/QUINCHO-3.png",
     ]
+  },
+  {
+    id: 10,
+    title: "Sefirot Viviendas",
+    address: "Vida Club de Campo",
+    category: "Desarrollo Residencial",
+    mainImage: "https://i.postimg.cc/Hn4Ghg1c/Casa-moderna-iluminada-de-noche.png",
+    description: "Arquitectura a medida en un entorno natural único. Con esta vivienda diseñada y construida íntegramente a medida en Vida Club de Campo, inauguramos una nueva etapa llevando el sello estético y la excelencia constructiva de Sefirot al mundo de las casas unifamiliares. Espacios amplios, líneas contemporáneas y terminaciones de alta gama pensadas para disfrutar cada detalle en Funes.",
+    gallery: [
+      "https://i.postimg.cc/Wz6RHvct/Fachada-moderna-iluminada-de-noche.png",
+      "https://i.postimg.cc/hvbF5BR4/Atrio-moderno-con-escaleras-y-bambu.png",
+      "https://i.postimg.cc/L5MKDs7c/Patio-moderno-con-salon-exterior.png",
+      "https://i.postimg.cc/PJksyqc9/Terraza-minimalista-al-anochecer.png",
+      "https://i.postimg.cc/0jqRnN3h/Rincon-moderno-bajo-la-escalera.png",
+      "https://i.postimg.cc/ZnhtHqg1/Estudio-minimalista-con-espejos-iluminados-y-tatamis-negros.png",
+    ]
   }
 ];
 
@@ -1801,7 +1750,7 @@ const ProjectsPage = () => {
   const location = useLocation();
 
   const selectedProject = PROJECTS_LIST.find(p => p.id === selectedId);
-  const allProjectImages = selectedProject ? [selectedProject.mainImage, ...selectedProject.gallery] : [];
+  const allProjectImages = selectedProject ? [selectedProject.mainImage, ...selectedProject.gallery].filter(Boolean) : [];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -1814,7 +1763,7 @@ const ProjectsPage = () => {
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    if (selectedId) {
+    if (selectedId && allProjectImages.length > 1) {
       interval = setInterval(() => {
         setActiveImageIndex((prev) => (prev + 1) % allProjectImages.length);
       }, 5000);
@@ -1852,47 +1801,49 @@ const ProjectsPage = () => {
               transition={{ delay: idx * 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="group relative aspect-square overflow-hidden rounded-[2.5rem] bg-stone-900 cursor-pointer shadow-2xl border border-white/5"
             >
-              <RevealImage 
-                src={project.mainImage} 
-                alt={project.title} 
-                delay={idx * 0.05}
-                layoutId={`image-${project.id}`}
-                className="w-full h-full transition-all duration-1000 group-hover:scale-110 group-hover:rotate-1"
-              />
+              {project.mainImage ? (
+                <RevealImage 
+                  src={project.mainImage} 
+                  alt={project.title} 
+                  delay={idx * 0.05}
+                  layoutId={`image-${project.id}`}
+                  className="w-full h-full transition-all duration-1000 group-hover:scale-110 group-hover:rotate-1"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-stone-800 via-stone-900 to-stone-950 flex items-center justify-center">
+                  <div className="flex flex-col items-center gap-3 text-white/20">
+                    <Building2 size={48} strokeWidth={1.2} />
+                    <span className="text-[10px] font-black uppercase tracking-[0.35em]">Próximamente imágenes</span>
+                  </div>
+                </div>
+              )}
 
-              {(project.badge || project.percentage) && (
+              {project.badge && (
                 <div className="absolute top-6 left-6 z-40 md:group-hover:opacity-0 transition-opacity duration-300 flex gap-2">
-                  {project.badge && (
-                    <div className="bg-primary text-white px-4 py-1.5 rounded-full border border-primary/30 shadow-lg flex items-center justify-center">
-                      <span className="font-black tracking-[0.2em] uppercase text-[10px] text-center">
-                        {project.badge}
-                      </span>
-                    </div>
-                  )}
-                  {project.percentage && (
-                    <div className="bg-primary text-white px-4 py-1.5 rounded-full border border-primary/30 shadow-lg flex items-center justify-center">
-                      <span className="font-black tracking-[0.2em] uppercase text-[10px] text-center">
-                        {project.percentage}
-                      </span>
-                    </div>
-                  )}
+                  <div className="bg-primary text-white px-4 py-1.5 rounded-full border border-primary/30 shadow-lg flex items-center justify-center">
+                    <span className="font-black tracking-[0.2em] uppercase text-[10px] text-center">
+                      {project.badge}
+                    </span>
+                  </div>
                 </div>
               )}
 
               {/* Number Circle - Bottom Right */}
-              <div className="absolute bottom-6 right-6 z-10 w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-white/50 overflow-hidden shadow-2xl md:group-hover:opacity-0 transition-opacity duration-300 bg-white/20 backdrop-blur-sm">
-                <img 
-                  src={CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id)?.url} 
-                  alt={`Sefirot ${project.id}`}
-                  className="w-full h-full object-contain"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+              {CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id) && (
+                <div className="absolute bottom-6 right-6 z-10 w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-white/50 overflow-hidden shadow-2xl md:group-hover:opacity-0 transition-opacity duration-300 bg-white/20 backdrop-blur-sm">
+                  <img 
+                    src={CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id)?.url} 
+                    alt={`Sefirot ${project.id}`}
+                    className="w-full h-full object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              )}
               
-              {/* Permanent elegant gradient on mobile, interactive dynamic overlay on hover for desktop */}
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-700 md:backdrop-blur-[2px] z-20" />
+              {/* Permanent elegant gradient on mobile (or cards without image yet), interactive dynamic overlay on hover for desktop */}
+              <div className={`absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent transition-all duration-700 md:backdrop-blur-[2px] z-20 ${project.mainImage ? 'opacity-100 md:opacity-0 md:group-hover:opacity-100' : 'opacity-100'}`} />
               
-              <div className="absolute inset-0 p-6 sm:p-8 md:p-10 flex flex-col justify-between opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 z-30">
+              <div className={`absolute inset-0 p-6 sm:p-8 md:p-10 flex flex-col justify-between transition-all duration-500 z-30 ${project.mainImage ? 'opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0' : 'opacity-100 translate-y-0'}`}>
                 <div className="flex justify-between items-start">
                   <span className="text-white/80 md:text-white/60 font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] text-[10px]">
                     {project.category}
@@ -1911,8 +1862,9 @@ const ProjectsPage = () => {
                   </motion.h3>
                   
                   {project.address && (
-                    <p className="text-stone-300/90 font-bold uppercase tracking-[0.2em] text-[90%] sm:text-[10px] mb-3 leading-none">
-                      {project.address}
+                    <p className="text-stone-300/90 font-bold uppercase tracking-[0.15em] text-[10px] mb-3 leading-snug flex items-center gap-1.5 whitespace-nowrap">
+                      <MapPin size={12} className="text-primary flex-shrink-0" />
+                      <span>{project.address}</span>
                     </p>
                   )}
                   <div className="w-12 h-1 bg-primary rounded-full" />
@@ -1947,33 +1899,44 @@ const ProjectsPage = () => {
                 <X size={24} className="group-hover:rotate-90 transition-transform duration-500" />
               </button>
 
-              <div className="w-full md:w-1/2 h-[400px] md:h-auto relative overflow-hidden bg-stone-200">
-                <AnimatePresence mode="wait">
-                  <motion.img 
-                    key={activeImageIndex}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
-                    src={allProjectImages[activeImageIndex]}
-                    alt="Current Display"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </AnimatePresence>
-                
-                {/* Progress bar for slideshow */}
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20 z-10">
-                  <motion.div 
-                    key={activeImageIndex}
-                    initial={{ width: 0 }}
-                    animate={{ width: "100%" }}
-                    transition={{ duration: 5, ease: "linear" }}
-                    className="h-full bg-primary"
-                  />
-                </div>
-                
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+              <div className="w-full md:w-1/2 h-[400px] md:h-auto relative overflow-hidden bg-stone-900">
+                {allProjectImages.length > 0 ? (
+                  <>
+                    <AnimatePresence mode="wait">
+                      <motion.img 
+                        key={activeImageIndex}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.8, ease: "easeInOut" }}
+                        src={allProjectImages[activeImageIndex]}
+                        alt="Current Display"
+                        className="absolute inset-0 w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </AnimatePresence>
+                    
+                    {/* Progress bar for slideshow */}
+                    {allProjectImages.length > 1 && (
+                      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20 z-10">
+                        <motion.div 
+                          key={activeImageIndex}
+                          initial={{ width: 0 }}
+                          animate={{ width: "100%" }}
+                          transition={{ duration: 5, ease: "linear" }}
+                          className="h-full bg-primary"
+                        />
+                      </div>
+                    )}
+                    
+                    <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+                  </>
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 text-white/30 bg-gradient-to-br from-stone-800 via-stone-900 to-stone-950">
+                    <Building2 size={64} strokeWidth={1.2} />
+                    <span className="text-xs font-black uppercase tracking-[0.35em]">Imágenes próximamente</span>
+                  </div>
+                )}
               </div>
 
               <div className="w-full md:w-1/2 p-10 md:p-20 overflow-y-auto bg-white custom-scrollbar">
@@ -1987,7 +1950,9 @@ const ProjectsPage = () => {
                       ? "Proyecto en Obra" 
                       : selectedProject?.id === 9 
                         ? "Proyecto en Pozo" 
-                        : "Proyecto en Detalle"}
+                        : selectedProject?.id === 10
+                          ? "Desarrollo Residencial"
+                          : "Proyecto en Detalle"}
                   </span>
                   {selectedProject?.badge && (
                     <div className="mb-6">
@@ -1999,40 +1964,47 @@ const ProjectsPage = () => {
                   <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-4 text-stone-900">
                     {selectedProject?.title}
                   </h2>
-                  <h3 className="text-xl md:text-2xl font-bold text-primary uppercase tracking-[0.2em] mb-12">
-                    {selectedProject?.address}
-                  </h3>
+                  {selectedProject?.address && (
+                    <h3 className="text-sm sm:text-lg md:text-xl font-bold text-primary uppercase tracking-[0.12em] mb-12 flex items-center gap-2 whitespace-nowrap">
+                      <MapPin size={20} className="flex-shrink-0" />
+                      <span>{selectedProject.address}</span>
+                    </h3>
+                  )}
                   <p className="text-xl text-stone-500 font-light leading-relaxed mb-16">
                     {selectedProject?.description}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-6">
-                    {allProjectImages.map((img, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={{ delay: 0.4 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        onClick={() => setActiveImageIndex(i)}
-                        className={`aspect-[4/3] rounded-[2rem] overflow-hidden shadow-lg group border-4 cursor-pointer transition-all duration-500 relative ${activeImageIndex === i ? 'border-primary' : 'border-stone-100'}`}
-                      >
-                        <img 
-                          src={img} 
-                          alt={`Gallery ${i}`} 
-                          className={`w-full h-full object-cover transition-transform duration-1000 ${activeImageIndex === i ? 'scale-110' : 'group-hover:scale-105'}`} 
-                          referrerPolicy="no-referrer"
-                        />
-                        {activeImageIndex !== i && (
-                          <div className="absolute inset-0 bg-white/40 group-hover:bg-transparent transition-colors duration-500" />
-                        )}
-                      </motion.div>
-                    ))}
-                  </div>
+                  {allProjectImages.length > 0 && (
+                    <div className="grid grid-cols-2 gap-6">
+                      {allProjectImages.map((img, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          transition={{ delay: 0.4 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                          onClick={() => setActiveImageIndex(i)}
+                          className={`aspect-[4/3] rounded-[2rem] overflow-hidden shadow-lg group border-4 cursor-pointer transition-all duration-500 relative ${activeImageIndex === i ? 'border-primary' : 'border-stone-100'}`}
+                        >
+                          <img 
+                            src={img} 
+                            alt={`Gallery ${i}`} 
+                            className={`w-full h-full object-cover transition-transform duration-1000 ${activeImageIndex === i ? 'scale-110' : 'group-hover:scale-105'}`} 
+                            referrerPolicy="no-referrer"
+                          />
+                          {activeImageIndex !== i && (
+                            <div className="absolute inset-0 bg-white/40 group-hover:bg-transparent transition-colors duration-500" />
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="mt-20 pt-10 border-t border-stone-100 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className="w-3 h-3 rounded-full bg-primary" />
-                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-stone-400">Rosario, Argentina</span>
+                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-stone-400">
+                        {selectedProject?.id === 10 ? "Funes, Gran Rosario" : "Rosario, Argentina"}
+                      </span>
                     </div>
                     <motion.button
                       whileHover={{ x: -10 }}
