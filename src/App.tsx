@@ -283,15 +283,14 @@ const Hero = () => {
               alt="Sefirot Logo"
               width={1280}
               height={720}
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="h-28 md:h-40 w-auto object-contain"
+              animate={{ y: [0, -8, 0], rotate: [0, 0.8, 0, -0.8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="h-36 md:h-48 w-auto object-contain"
               referrerPolicy="no-referrer"
             />
             <SplitText 
               text="desarrollos inmobiliarios" 
-              className="text-stone-300 italic font-medium text-xl md:text-3xl block lowercase tracking-normal -mt-3 md:-mt-5" 
+              className="text-stone-300 italic font-medium text-xl md:text-3xl block lowercase tracking-normal -mt-4 md:-mt-6" 
               delay={0}
             />
           </h1>
@@ -325,25 +324,6 @@ const Hero = () => {
             </Link>
           </MagneticButton>
         </motion.div>
-      </motion.div>
-
-      <motion.div 
-        initial={{ opacity: 0, y: 30, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
-        className="absolute bottom-12 right-12 z-20 pointer-events-none md:pointer-events-auto"
-      >
-        <div className="px-5 py-3 rounded-2xl border border-white/10 shadow-2xl bg-stone-900/60 backdrop-blur-md flex items-center gap-3.5 max-w-xs">
-          {/* Mobile notification indicator */}
-          <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-white font-black text-xs shadow-md shadow-primary/20">
-            S
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="text-white text-[11px] font-bold tracking-wide">Sefirot Desarrollos</span>
-            <span className="text-stone-300 text-[10px] uppercase tracking-widest font-semibold mt-0.5">Desde 2015</span>
-          </div>
-          <div className="w-2 h-2 rounded-full bg-primary animate-pulse ml-2" />
-        </div>
       </motion.div>
     </section>
   );
@@ -1227,6 +1207,87 @@ const DepartmentCard = ({ dept }: { dept: any; key?: any }) => {
   );
 };
 
+const ComingSoonCard = () => {
+  const navigate = useNavigate();
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.9, y: 30 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="group bg-white rounded-[3rem] overflow-hidden shadow-xl border border-stone-100 flex flex-col h-full hover:shadow-2xl hover:border-primary/20 transition-all duration-500"
+    >
+      <div className="aspect-[16/10] overflow-hidden relative">
+        <img 
+          src="https://sefirot.com.ar/images/s10-acceso.webp" 
+          alt="Sefirot 10, Dr. Ghío 270, San Lorenzo" 
+          width={1200}
+          height={750}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute top-6 left-6 z-10 flex flex-wrap gap-2">
+          <span className="px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase shadow-lg border backdrop-blur-md bg-white text-primary border-white/80 shadow-md">
+            Proyecto en pozo
+          </span>
+          <span className="px-3 py-1.5 rounded-full text-[9px] font-bold tracking-wider uppercase shadow-md border bg-stone-100/95 text-stone-800 border-stone-300">
+            En construcción
+          </span>
+        </div>
+        <div className="absolute bottom-6 right-6 z-10">
+          <div className="bg-primary border border-primary/30 text-white px-4 py-1.5 rounded-full text-[10px] font-black tracking-widest uppercase shadow-lg">
+            Sefirot 10
+          </div>
+        </div>
+      </div>
+
+      <div className="p-8 md:p-10 flex flex-col flex-1">
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <h3 className="text-3xl font-bold tracking-tighter text-stone-900 mb-1.5 flex flex-col leading-none">
+              <span className="block">Sefirot 10</span>
+              <span className="text-primary italic font-medium text-2xl block mt-1.5">Dr. Ghío 270</span>
+            </h3>
+            <p className="text-stone-500 font-bold uppercase tracking-[0.25em] text-[10px]">San Lorenzo, Santa Fe</p>
+          </div>
+        </div>
+
+        <div className="bg-stone-50/80 rounded-2xl p-4 border border-stone-100 mb-6">
+          <p className="text-sm text-stone-500 leading-relaxed">
+            Unidades disponibles próximamente. Consultanos y te avisamos antes del lanzamiento.
+          </p>
+        </div>
+
+        <div className="mt-auto space-y-6">
+          <div className="h-px bg-stone-100 w-full" />
+          <div className="flex items-center gap-6">
+            <MagneticButton className="flex-1">
+              <a 
+                href="https://api.whatsapp.com/send?phone=5493413655282&text=Hola!%20Me%20interesa%20Sefirot%2010%20en%20San%20Lorenzo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-stone-950 text-white py-5 rounded-2xl font-black uppercase tracking-[0.3em] text-[10px] text-center block hover:bg-primary transition-colors"
+              >
+                Consultar
+              </a>
+            </MagneticButton>
+            <button
+              onClick={() => navigate('/proyectos', { state: { openProjectId: 11 } })}
+              aria-label="Ver proyecto Sefirot 10"
+              className="w-16 h-16 rounded-2xl bg-stone-50 border border-stone-100 flex items-center justify-center text-stone-400 hover:text-primary hover:border-primary/30 transition-all group"
+            >
+              <ArrowUpRight size={20} className="group-hover:rotate-45 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const DepartmentsPage = () => {
   const [filterBuilding, setFilterBuilding] = useState<string>('todos');
   const [filterType, setFilterType] = useState<string>('todos');
@@ -1251,7 +1312,12 @@ const DepartmentsPage = () => {
     return matchBuilding && matchType && matchStatus;
   });
 
-  const buildings = Array.from({ length: 3 }, (_, i) => (i + 7).toString());
+  const showS10 =
+    (filterBuilding === 'todos' || filterBuilding === '10') &&
+    (filterStatus === 'todos' || filterStatus === 'construccion') &&
+    filterType === 'todos';
+
+  const buildings = Array.from({ length: 4 }, (_, i) => (i + 7).toString());
   const types = Array.from(new Set(DEPARTMENTS_LIST.map(d => d.type).filter(Boolean)));
   const statuses = Array.from(new Set(DEPARTMENTS_LIST.map(d => d.status)));
 
@@ -1349,9 +1415,10 @@ const DepartmentsPage = () => {
             {filteredDepartments.map((dept) => (
               <DepartmentCard key={dept.id} dept={dept} />
             ))}
+            {showS10 && <ComingSoonCard key="sefirot-10-coming-soon" />}
           </AnimatePresence>
           
-          {filteredDepartments.length === 0 && (
+          {filteredDepartments.length === 0 && !showS10 && (
             <div className="col-span-full py-32 text-center">
               <p className="text-stone-400 text-xl font-light italic">No se encontraron departamentos con los filtros seleccionados.</p>
               <button 
@@ -1372,11 +1439,47 @@ const DepartmentsPage = () => {
   );
 };
 
+const SinceBanner = () => {
+  const items = Array.from({ length: 6 });
+
+  return (
+    <section
+      aria-label="Desde 2015"
+      className="relative bg-stone-950 border-y border-white/10 py-8 md:py-10 overflow-hidden select-none"
+    >
+      <h2 className="sr-only">Desde 2015</h2>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 md:w-36 bg-gradient-to-r from-stone-950 to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-36 bg-gradient-to-l from-stone-950 to-transparent z-10" />
+
+      <motion.div
+        aria-hidden="true"
+        animate={{ x: ['0%', '-50%'] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+        className="flex w-max items-center"
+      >
+        {[0, 1].map((track) => (
+          <div key={track} className="flex items-center shrink-0">
+            {items.map((_, idx) => (
+              <div key={idx} className="flex items-center shrink-0">
+                <span className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-white px-8 md:px-12 whitespace-nowrap">
+                  Desde <span className="italic font-light text-stone-300">2015</span>
+                </span>
+                <span className="w-2.5 h-2.5 rotate-45 bg-primary shrink-0" />
+              </div>
+            ))}
+          </div>
+        ))}
+      </motion.div>
+    </section>
+  );
+};
+
 const Home = () => {
   return (
     <main className="relative z-10">
       <Hero />
       <About />
+      <SinceBanner />
       <ProjectCarousel />
       <Projects />
       <Stats />
@@ -1401,6 +1504,8 @@ const CIRCULAR_PROJECT_IMAGES = [
   { id: 7, url: "https://sefirot.com.ar/images/RVVbWNkN.webp", title: "Círculo Proyecto 7" },
   { id: 8, url: "https://sefirot.com.ar/images/wMFfWpmM.webp", title: "Círculo Proyecto 8" },
   { id: 9, url: "https://sefirot.com.ar/images/yxnQfHZk.webp", title: "Círculo Proyecto 9" },
+  { id: 11, url: "https://sefirot.com.ar/images/s10-circulo.webp", title: "Círculo Proyecto 10" },
+  { id: 10, url: "https://sefirot.com.ar/images/sv-circulo.webp", title: "Círculo Sefirot Viviendas" },
 ];
 
 /**
@@ -1756,6 +1861,21 @@ const PROJECTS_LIST = [
     ]
   },
   {
+    id: 11,
+    title: "Sefirot 10",
+    address: "DR. GHIO 270, SAN LORENZO",
+    category: "Desarrollo Inmobiliario",
+    badge: "PROYECTO EN POZO",
+    mainImage: "https://sefirot.com.ar/images/s10-fachada.webp",
+    description: "Sefirot llega a San Lorenzo. Nuestro nuevo desarrollo en Dr. Ghio 270 lleva el sello de calidad y diseño de Sefirot a una ciudad en pleno crecimiento. Un proyecto en pozo pensado para quienes buscan invertir desde el inicio, con la confianza de más de 20 años construyendo en la región.",
+    gallery: [
+      "https://sefirot.com.ar/images/s10-acceso.webp",
+      "https://sefirot.com.ar/images/s10-cocheras.webp",
+      "https://sefirot.com.ar/images/s10-dormitorio.webp",
+      "https://sefirot.com.ar/images/s10-terraza.webp",
+    ]
+  },
+  {
     id: 10,
     title: "Sefirot Viviendas",
     address: "Vida Club de Campo",
@@ -1777,6 +1897,7 @@ const ProjectsPage = () => {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const selectedProject = PROJECTS_LIST.find(p => p.id === selectedId);
   const allProjectImages = selectedProject ? [selectedProject.mainImage, ...selectedProject.gallery].filter(Boolean) : [];
@@ -1789,6 +1910,18 @@ const ProjectsPage = () => {
       setActiveImageIndex(0);
     }
   }, [location.state]);
+
+  useEffect(() => {
+    const proyectoParam = new URLSearchParams(location.search).get('proyecto');
+    if (proyectoParam) {
+      const parsedId = Number(proyectoParam);
+      if (PROJECTS_LIST.some(p => p.id === parsedId)) {
+        setSelectedId(parsedId);
+        setActiveImageIndex(0);
+        navigate('/proyectos', { replace: true });
+      }
+    }
+  }, [location.search, navigate]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -1862,7 +1995,7 @@ const ProjectsPage = () => {
                 <div className="absolute bottom-6 right-6 z-10 w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-white/50 overflow-hidden shadow-2xl md:group-hover:opacity-0 transition-opacity duration-300 bg-white/20 backdrop-blur-sm">
                   <img 
                     src={CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id)?.url} 
-                    alt={`Sefirot ${project.id}`}
+                    alt={project.title}
                     width={800}
                     height={800}
                     loading="lazy"
@@ -1984,7 +2117,7 @@ const ProjectsPage = () => {
                   <span className="text-primary font-black uppercase tracking-[0.5em] text-[10px] mb-6 block">
                     {selectedProject?.id === 8 
                       ? "Proyecto en Obra" 
-                      : selectedProject?.id === 9 
+                      : selectedProject?.id === 9 || selectedProject?.id === 11
                         ? "Proyecto en Pozo" 
                         : selectedProject?.id === 10
                           ? "Desarrollo Residencial"
@@ -2042,7 +2175,11 @@ const ProjectsPage = () => {
                     <div className="flex items-center gap-4">
                       <div className="w-3 h-3 rounded-full bg-primary" />
                       <span className="text-[10px] font-black uppercase tracking-[0.4em] text-stone-400">
-                        {selectedProject?.id === 10 ? "Funes, Gran Rosario" : "Rosario, Argentina"}
+                        {selectedProject?.id === 10
+                          ? "Funes, Gran Rosario"
+                          : selectedProject?.id === 11
+                            ? "San Lorenzo, Gran Rosario"
+                            : "Rosario, Argentina"}
                       </span>
                     </div>
                     <motion.button
