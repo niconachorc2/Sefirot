@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView, animate } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView, useMotionValue, useReducedMotion, animate } from 'motion/react';
 import { Menu, X, ChevronRight, Building2, HardHat, Ruler, Phone, Mail, MapPin, ArrowUpRight, ArrowLeft, ChevronLeft } from 'lucide-react';
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -245,87 +246,586 @@ const MagneticButton = ({ children, className = "" }: { children: React.ReactNod
   );
 };
 
+const HERO_BG_URL = 'https://sefirot.com.ar/images/DyntvrTp.webp';
+const HERO_LOGO_URL = 'https://sefirot.com.ar/images/tThLGpfn.webp';
+const HERO_PRELOADER_SESSION_KEY = 'sefirot_hero_preloader_seen';
+
 const Hero = () => {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, 400]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const [preloaderPhase, setPreloaderPhase] = useState<'loading' | 'curtain' | 'done'>(() => {
+    if (typeof window === 'undefined') return 'done';
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
+      return sessionStorage.getItem(HERO_PRELOADER_SESSION_KEY) === '1' ? 'done' : 'loading';
+    } catch {
+      return 'done';
+    }
+  });
+  const [loadPercent, setLoadPercent] = useState(0);
+  const [preloaderContentFading, setPreloaderContentFading] = useState(false);
+  const [heroEntered, setHeroEntered] = useState(() => preloaderPhase === 'done');
+
+  // If reduced motion turns on dynamically, bypass preloader immediately
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setPreloaderPhase('done');
+      setHeroEntered(true);
+    }
+  }, [prefersReducedMotion]);
+
+  // Preloader progress tied to background image load + minimum 1.5s duration
+  useEffect(() => {
+    if (preloaderPhase !== 'loading') return;
+
+    let rafId = 0;
+    let fadeTimer = 0;
+    let doneTimer = 0;
+    let cancelled = false;
+    let imageReady = false;
+    const startTime = performance.now();
+    const minDuration = 1500;
+    const maxWait = 4500;
+
+    const preloadImg = new Image();
+    preloadImg.referrerPolicy = 'no-referrer';
+    preloadImg.src = HERO_BG_URL;
+    if (preloadImg.complete) {
+      imageReady = true;
+    } else {
+      preloadImg.onload = () => {
+        imageReady = true;
+      };
+      preloadImg.onerror = () => {
+        imageReady = true;
+      };
+    }
+
+    let currentDisplayed = 0;
+
+    const finishLoading = () => {
+      if (cancelled) return;
+      try {
+        sessionStorage.setItem(HERO_PRELOADER_SESSION_KEY, '1');
+      } catch {
+        // Ignore storage errors in private contexts
+      }
+      setPreloaderContentFading(true);
+      fadeTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        setPreloaderPhase('curtain');
+        setHeroEntered(true);
+        doneTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          setPreloaderPhase('done');
+        }, 1150);
+      }, 240);
+    };
+
+    const tick = (now: number) => {
+      if (cancelled) return;
+      const elapsed = now - startTime;
+      const timeProgress = Math.min(elapsed / minDuration, 1);
+      const easedTime = 1 - Math.pow(1 - timeProgress, 2.3);
+
+      let target: number;
+      if (!imageReady && elapsed < maxWait) {
+        target = Math.min(92, Math.floor(easedTime * 92));
+      } else if (elapsed < minDuration) {
+        target = Math.min(99, Math.floor(easedTime * 99));
+      } else {
+        target = 100;
+      }
+
+      if (target > currentDisplayed) {
+        currentDisplayed = target;
+        setLoadPercent(currentDisplayed);
+      }
+
+      if (currentDisplayed >= 100) {
+        finishLoading();
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(doneTimer);
+    };
+  }, [preloaderPhase]);
+
+  // Lock body scroll while preloader curtain is active
+  useEffect(() => {
+    if (preloaderPhase !== 'done') {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [preloaderPhase]);
+
+  // Sticky scroll progress & spring smoothing
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 32,
+    mass: 0.35,
+    restDelta: 0.0005,
+  });
+
+  // Scroll-driven transforms
+  const bgScrollScale = useTransform(smoothProgress, [0, 1], [1, 1.16]);
+  const bgDarkenOpacity = useTransform(smoothProgress, [0, 1], [0, 0.4]);
+
+  const centralY = useTransform(smoothProgress, [0, 0.24], [0, -140]);
+  const centralScale = useTransform(smoothProgress, [0, 0.24], [1, 0.88]);
+  const centralOpacity = useTransform(smoothProgress, [0, 0.24], [1, 0]);
+  const centralPointerEvents = useTransform(smoothProgress, (v) => (v > 0.2 ? 'none' : 'auto'));
+
+  const scrollCueOpacity = useTransform(smoothProgress, [0, 0.05], [1, 0]);
+  const scrollCueY = useTransform(smoothProgress, [0, 0.05], [0, 14]);
+
+  const stat1Opacity = useTransform(smoothProgress, [0.30, 0.39, 0.51, 0.60], [0, 1, 1, 0]);
+  const stat1X = useTransform(smoothProgress, [0.30, 0.39, 0.51, 0.60], [90, 0, 0, -90]);
+
+  const stat2Opacity = useTransform(smoothProgress, [0.64, 0.73, 0.86, 0.95], [0, 1, 1, 0]);
+  const stat2X = useTransform(smoothProgress, [0.64, 0.73, 0.86, 0.95], [-90, 0, 0, 90]);
+
+  // Desktop mouse parallax (pointer: fine only)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothMouseX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.4 });
+  const smoothMouseY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.4 });
+
+  const bgParallaxX = useTransform(smoothMouseX, [-1, 1], [14, -14]);
+  const bgParallaxY = useTransform(smoothMouseY, [-1, 1], [14, -14]);
+  const logoParallaxX = useTransform(smoothMouseX, [-1, 1], [-10, 10]);
+  const logoParallaxY = useTransform(smoothMouseY, [-1, 1], [-10, 10]);
+
+  useEffect(() => {
+    if (prefersReducedMotion || typeof window === 'undefined') return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      mouseX.set(nx);
+      mouseY.set(ny);
+    };
+
+    const handleMouseLeave = () => {
+      mouseX.set(0);
+      mouseY.set(0);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [prefersReducedMotion, mouseX, mouseY]);
+
+  const entryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
+  const formattedPercent = String(loadPercent).padStart(3, '0');
+
+  const preloaderPortal =
+    preloaderPhase !== 'done' && typeof document !== 'undefined'
+      ? createPortal(
+          <motion.div
+            initial={{ y: '0%' }}
+            animate={preloaderPhase === 'curtain' ? { y: '-100%' } : { y: '0%' }}
+            transition={{ duration: 1.1, ease: [0.87, 0, 0.13, 1] }}
+            className="fixed inset-0 z-[9999] bg-stone-950 flex flex-col items-center justify-center select-none overflow-hidden"
+            aria-hidden={preloaderPhase === 'curtain'}
+          >
+            <motion.div
+              animate={preloaderContentFading ? { opacity: 0, y: -32 } : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-center justify-center text-center px-6"
+            >
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.55em] pl-[0.55em] text-stone-400 font-medium mb-6 sm:mb-8">
+                SEFIROT DESARROLLOS
+              </span>
+
+              <div className="flex items-start justify-center">
+                <span className="text-[96px] sm:text-[128px] md:text-[150px] font-extralight tabular-nums leading-none tracking-tight text-white">
+                  {formattedPercent}
+                </span>
+                <span className="text-2xl sm:text-3xl md:text-4xl font-light text-[#e879b5] ml-1.5 mt-3 sm:mt-4 md:mt-5">
+                  %
+                </span>
+              </div>
+
+              <span className="mt-6 sm:mt-8 text-xs sm:text-sm italic font-light text-stone-400 tracking-[0.18em]">
+                Construyendo espacios…
+              </span>
+            </motion.div>
+
+            {/* Bottom 2px magenta gradient progress line */}
+            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
+              <div
+                className="h-full origin-left bg-gradient-to-r from-[#921c65] via-[#d94695] to-[#f3a6cf] transition-transform duration-100 ease-out"
+                style={{ transform: `scaleX(${loadPercent / 100})` }}
+              />
+            </div>
+          </motion.div>,
+          document.body
+        )
+      : null;
 
   return (
-    <section className="relative h-screen flex items-center overflow-hidden bg-stone-950">
-      <motion.div 
-        style={{ y, opacity }}
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 15, ease: "easeOut" }}
-        className="absolute inset-0 z-0"
+    <>
+      {preloaderPortal}
+
+      <section
+        ref={sectionRef}
+        className={`relative bg-stone-950 ${
+          prefersReducedMotion ? 'h-[100svh]' : 'h-[200svh] md:h-[260vh]'
+        }`}
       >
-        <img 
-          src="https://sefirot.com.ar/images/DyntvrTp.webp" 
-          alt="Sefirot Background"
-          width={1280}
-          height={720}
-          className="w-full h-full object-cover opacity-60"
-          referrerPolicy="no-referrer"
-        />
-      </motion.div>
-      
-      {/* Lateral Glassmorphism Panel anchored from the left */}
-      <motion.div 
-        initial={{ x: -32 }}
-        animate={{ x: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute left-0 top-0 h-full w-full md:w-[480px] bg-stone-950/20 backdrop-blur-sm border-r border-white/10 z-10 flex flex-col justify-center px-8 md:px-16 pt-24 space-y-8 md:space-y-10"
-      >
-        <div className="overflow-visible">
-          <h1 className="flex flex-col items-start">
-            <motion.img
-              src="https://sefirot.com.ar/images/tThLGpfn.webp"
-              alt="Sefirot Logo"
-              width={1280}
-              height={720}
-              animate={{ y: [0, -8, 0], rotate: [0, 0.8, 0, -0.8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="h-36 md:h-48 w-auto object-contain"
-              referrerPolicy="no-referrer"
-            />
-            <SplitText 
-              text="desarrollos inmobiliarios" 
-              className="text-stone-300 italic font-medium text-xl md:text-3xl block lowercase tracking-normal -mt-4 md:-mt-6" 
-              delay={0}
-            />
-          </h1>
-        </div>
-        
-        <motion.p 
-          initial={{ y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-base md:text-lg text-stone-200/90 leading-relaxed max-w-sm font-light"
-        >
-          Construimos espacios para disfrutar de la vida. Desarrollo y ejecución de edificios de categoría en la ciudad de Rosario con más de 20 años de trayectoria.
-        </motion.p>
-        
-        <motion.div 
-          initial={{ y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="flex flex-wrap gap-4 pt-2"
-        >
-          <MagneticButton>
-            <Link to="/proyectos">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-primary text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs flex items-center gap-2.5 group shadow-xl shadow-primary/30"
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-stone-950">
+          {/* Fullscreen architectural background with mouse parallax + scroll zoom + entrance */}
+          <motion.div
+            style={prefersReducedMotion ? undefined : { x: bgParallaxX, y: bgParallaxY }}
+            className="absolute -inset-5 z-0 pointer-events-none"
+          >
+            <motion.div
+              style={prefersReducedMotion ? undefined : { scale: bgScrollScale }}
+              className="w-full h-full"
+            >
+              <motion.div
+                initial={prefersReducedMotion ? false : { scale: 1.18, opacity: 0 }}
+                animate={
+                  heroEntered || prefersReducedMotion
+                    ? { scale: 1, opacity: 1 }
+                    : { scale: 1.18, opacity: 0 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 2.4, ease: entryEase }
+                }
+                className="w-full h-full"
               >
-                Explorar Obras
-                <ArrowUpRight size={18} className="group-hover:rotate-45 transition-transform duration-500" />
-              </motion.button>
-            </Link>
-          </MagneticButton>
-        </motion.div>
-      </motion.div>
-    </section>
+                <img
+                  src={HERO_BG_URL}
+                  alt="Edificios de Sefirot en Rosario"
+                  width={1280}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Vertical contrast gradient (darker top & bottom, clearer center) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[1] pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(12,10,9,0.78) 0%, rgba(12,10,9,0.26) 38%, rgba(12,10,9,0.26) 60%, rgba(12,10,9,0.84) 100%)',
+            }}
+          />
+
+          {/* Soft edge vignette */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[2] pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse 82% 76% at 50% 50%, transparent 44%, rgba(12,10,9,0.62) 100%)',
+            }}
+          />
+
+          {/* Subtle radial magenta aura behind the logo */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[3] pointer-events-none flex items-center justify-center"
+          >
+            <div
+              className="w-[min(85vw,760px)] h-[min(55vh,420px)] rounded-full blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(146,28,101,0.34) 0%, rgba(146,28,101,0.12) 45%, transparent 72%)',
+              }}
+            />
+          </div>
+
+          {/* Scroll-driven darkening veil (0% → 40%) */}
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{ opacity: bgDarkenOpacity }}
+              className="absolute inset-0 z-[4] bg-stone-950 pointer-events-none"
+            />
+          )}
+
+          {/* Central Hero Composition */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    y: centralY,
+                    scale: centralScale,
+                    opacity: centralOpacity,
+                    pointerEvents: centralPointerEvents,
+                  }
+            }
+            className="relative z-10 h-full w-full flex flex-col items-center justify-center text-center px-6 pt-16 pb-12"
+          >
+            {/* Eyebrow line */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              animate={
+                heroEntered || prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 30 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.9, delay: 0.35, ease: entryEase }
+              }
+              className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] sm:tracking-[0.35em] pl-[0.28em] sm:pl-[0.35em] text-stone-300/90 font-medium mb-3 sm:mb-4"
+            >
+              ROSARIO
+              <span className="text-[#e879b5] mx-2">•</span>
+              <span className="text-white font-bold">+20 AÑOS</span> CONSTRUYENDO
+            </motion.p>
+
+            {/* Monumental Logo Centerpiece */}
+            <h1
+              aria-label="Sefirot desarrollos inmobiliarios"
+              className="flex flex-col items-center justify-center w-full"
+            >
+              <motion.div
+                style={
+                  prefersReducedMotion
+                    ? { perspective: 1200 }
+                    : { perspective: 1200, x: logoParallaxX, y: logoParallaxY }
+                }
+                className="w-[min(85vw,1000px)] flex justify-center"
+              >
+                <motion.div
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 72,
+                          rotateX: -60,
+                          scale: 0.9,
+                          clipPath: 'inset(100% 0% 0% 0%)',
+                        }
+                  }
+                  animate={
+                    heroEntered || prefersReducedMotion
+                      ? {
+                          opacity: 1,
+                          y: 0,
+                          rotateX: 0,
+                          scale: 1,
+                          clipPath: 'inset(0% 0% 0% 0%)',
+                        }
+                      : {
+                          opacity: 0,
+                          y: 72,
+                          rotateX: -60,
+                          scale: 0.9,
+                          clipPath: 'inset(100% 0% 0% 0%)',
+                        }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 1.4, delay: 0.05, ease: entryEase }
+                  }
+                  style={{ transformOrigin: '50% 80%' }}
+                  className="w-full flex justify-center"
+                >
+                  <img
+                    src={HERO_LOGO_URL}
+                    alt="Sefirot"
+                    width={1280}
+                    height={720}
+                    decoding="async"
+                    className="w-full h-auto max-h-[30svh] sm:max-h-[36svh] md:max-h-[40svh] object-contain select-none drop-shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
+                    referrerPolicy="no-referrer"
+                  />
+                </motion.div>
+              </motion.div>
+
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+                animate={
+                  heroEntered || prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 30 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.9, delay: 0.47, ease: entryEase }
+                }
+                className="italic font-light text-xl md:text-3xl text-stone-200/95 tracking-wide lowercase -mt-2 sm:-mt-3 md:-mt-4 block"
+              >
+                desarrollos inmobiliarios
+              </motion.span>
+            </h1>
+
+            {/* Editorial subtitle */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              animate={
+                heroEntered || prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 30 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.9, delay: 0.59, ease: entryEase }
+              }
+              className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-stone-200/90 font-light tracking-wide max-w-md md:max-w-xl leading-relaxed"
+            >
+              Construimos espacios para{' '}
+              <span className="text-[#f3a6cf] font-normal">disfrutar</span> de la vida.
+            </motion.p>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              animate={
+                heroEntered || prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 30 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.9, delay: 0.71, ease: entryEase }
+              }
+              className="mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-5"
+            >
+              <MagneticButton>
+                <Link
+                  to="/proyectos"
+                  className="bg-primary hover:bg-[#a62274] text-white px-6 sm:px-9 py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[11px] sm:text-xs flex items-center gap-2 sm:gap-2.5 group shadow-xl shadow-primary/30 transition-all duration-300 hover:scale-[1.03] active:scale-95 whitespace-nowrap"
+                >
+                  <span>Explorar obras</span>
+                  <ArrowUpRight
+                    size={16}
+                    className="group-hover:rotate-45 transition-transform duration-300"
+                  />
+                </Link>
+              </MagneticButton>
+
+              <MagneticButton>
+                <Link
+                  to="/ubicaciones"
+                  className="border border-white/35 hover:border-white/75 bg-white/5 hover:bg-white/15 backdrop-blur-md text-white px-6 sm:px-9 py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[11px] sm:text-xs flex items-center justify-center transition-all duration-300 hover:scale-[1.03] active:scale-95 whitespace-nowrap"
+                >
+                  Ver ubicaciones
+                </Link>
+              </MagneticButton>
+            </motion.div>
+          </motion.div>
+
+          {/* Scroll Choreographed Statement 1: TRAYECTORIA (0.30 → 0.60) */}
+          {!prefersReducedMotion && (
+            <motion.div
+              style={{ opacity: stat1Opacity, x: stat1X }}
+              className="pointer-events-none absolute z-20 inset-x-6 bottom-12 md:inset-x-auto md:right-[8vw] md:top-1/2 md:-translate-y-1/2 md:bottom-auto md:max-w-[560px] text-left"
+            >
+              <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.4em] text-[#e879b5] mb-3">
+                TRAYECTORIA
+              </span>
+              <div className="flex items-baseline gap-2.5 sm:gap-4 whitespace-nowrap">
+                <span className="text-[clamp(86px,22vw,112px)] md:text-[clamp(110px,12.5vw,180px)] font-bold tracking-tighter leading-[0.88] bg-gradient-to-b from-white via-[#f3a6cf] to-[#921c65] bg-clip-text text-transparent pr-1 pb-1">
+                  +20
+                </span>
+                <span className="text-[clamp(42px,10.5vw,56px)] md:text-[clamp(52px,5.5vw,80px)] italic font-light text-white/95 tracking-tight leading-none">
+                  años.
+                </span>
+              </div>
+              <p className="mt-4 md:mt-5 text-sm sm:text-base md:text-lg text-stone-200/90 font-light leading-relaxed max-w-md">
+                Más de dos décadas proyectando y construyendo edificios de categoría en Rosario y su región.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Scroll Choreographed Statement 2: OBRAS (0.64 → 0.95) */}
+          {!prefersReducedMotion && (
+            <motion.div
+              style={{ opacity: stat2Opacity, x: stat2X }}
+              className="pointer-events-none absolute z-20 inset-x-6 bottom-12 md:inset-x-auto md:left-[8vw] md:top-1/2 md:-translate-y-1/2 md:bottom-auto md:max-w-[580px] text-left"
+            >
+              <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.4em] text-[#e879b5] mb-3">
+                OBRAS
+              </span>
+              <div className="flex items-baseline gap-2.5 sm:gap-4 whitespace-nowrap">
+                <span className="text-[clamp(84px,21vw,112px)] md:text-[clamp(110px,12.5vw,180px)] font-bold tracking-tighter leading-[0.88] bg-gradient-to-b from-white via-[#f3a6cf] to-[#921c65] bg-clip-text text-transparent pr-1 pb-1">
+                  10
+                </span>
+                <span className="text-[clamp(36px,9.5vw,54px)] md:text-[clamp(52px,5.5vw,80px)] italic font-light text-white/95 tracking-tight leading-none">
+                  edificios.
+                </span>
+              </div>
+              <p className="mt-4 md:mt-5 text-sm sm:text-base md:text-lg text-stone-200/90 font-light leading-relaxed max-w-md">
+                Del Sefirot 1 al Sefirot 10, la misma firma de diseño y calidad en cada obra.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Bottom Scroll Indicator ("DESLIZÁ") - hidden on short screens & fades out immediately on scroll */}
+          {!prefersReducedMotion && (
+            <motion.div
+              style={{ opacity: scrollCueOpacity, y: scrollCueY }}
+              className="pointer-events-none absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-20 hidden [@media(min-height:680px)]:flex flex-col items-center gap-2.5"
+            >
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={heroEntered ? { opacity: 1 } : { opacity: 0 }}
+                transition={{ duration: 0.8, delay: 0.95 }}
+                className="flex flex-col items-center gap-2.5"
+              >
+                <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.4em] pl-[0.4em] text-stone-300/80">
+                  DESLIZÁ
+                </span>
+                <div className="w-[1px] h-10 md:h-12 bg-white/15 overflow-hidden relative">
+                  <motion.div
+                    animate={{ y: ['-100%', '100%'] }}
+                    transition={{
+                      duration: 1.8,
+                      repeat: Infinity,
+                      ease: [0.65, 0, 0.35, 1],
+                    }}
+                    className="w-full h-full bg-gradient-to-b from-[#e879b5] via-[#921c65] to-transparent"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </div>
+      </section>
+    </>
   );
 };
 
