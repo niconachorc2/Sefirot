@@ -31,7 +31,7 @@ const Navbar = () => {
   const isHomePage = location.pathname === '/';
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => { const hero = document.querySelector('main section'); const isHome = window.location.pathname === '/'; setScrolled(window.scrollY > (isHome && hero ? (hero as HTMLElement).offsetHeight - 90 : 50)); };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -1975,14 +1975,19 @@ const DepartmentsPage = () => {
 };
 
 const SinceBanner = () => {
-  const items = Array.from({ length: 6 });
+  const phrases = [
+    { bold: 'CONSTRUIMOS', italic: 'Rosario' },
+    { bold: 'DISEÑO', italic: '& Calidad' },
+    { bold: 'ESPACIOS', italic: 'para vivir' },
+  ];
+  const items = [...phrases, ...phrases];
 
   return (
     <section
-      aria-label="Desde 2015"
+      aria-label="Construimos Rosario, Diseño & Calidad, Espacios para vivir"
       className="relative bg-stone-950 border-y border-white/10 py-8 md:py-10 overflow-hidden select-none"
     >
-      <h2 className="sr-only">Desde 2015</h2>
+      <h2 className="sr-only">Construimos Rosario, Diseño & Calidad, Espacios para vivir</h2>
       <div className="pointer-events-none absolute inset-y-0 left-0 w-20 md:w-36 bg-gradient-to-r from-stone-950 to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-36 bg-gradient-to-l from-stone-950 to-transparent z-10" />
 
@@ -1994,10 +1999,10 @@ const SinceBanner = () => {
       >
         {[0, 1].map((track) => (
           <div key={track} className="flex items-center shrink-0">
-            {items.map((_, idx) => (
+            {items.map((item, idx) => (
               <div key={idx} className="flex items-center shrink-0">
                 <span className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-white px-8 md:px-12 whitespace-nowrap">
-                  Desde <span className="italic font-light text-stone-300">2015</span>
+                  {item.bold} <span className="italic font-light text-stone-300">{item.italic}</span>
                 </span>
                 <span className="w-2.5 h-2.5 rotate-45 bg-primary shrink-0" />
               </div>
