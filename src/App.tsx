@@ -107,7 +107,11 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <button className={`md:hidden transition-colors ${scrolled || !isHomePage ? 'text-stone-900' : 'text-white'}`} onClick={() => setIsOpen(!isOpen)}>
+        <button
+          aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+          className={`md:hidden transition-colors ${scrolled || !isHomePage ? 'text-stone-900' : 'text-white'}`}
+          onClick={() => setIsOpen(!isOpen)}
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -123,6 +127,7 @@ const Navbar = () => {
             className="fixed inset-0 z-[60] bg-white md:hidden flex flex-col items-center justify-center gap-12"
           >
             <button 
+              aria-label="Cerrar menú de navegación"
               className="absolute top-8 right-6 text-stone-900" 
               onClick={() => setIsOpen(false)}
             >
@@ -187,14 +192,14 @@ const SplitText = ({ text, className = "", delay = 0 }: { text: string, classNam
       {words.map((word, wordIndex) => (
         <span key={wordIndex} className="inline-block whitespace-nowrap mr-[0.3em] pb-[0.1em] -mb-[0.1em]">
           {word.split("").map((char, charIndex) => (
-            <span key={charIndex} className="inline-block overflow-hidden pb-[0.6em] -mb-[0.6em] px-[0.15em] -mx-[0.15em]">
+            <span key={charIndex} className="inline-block pb-[0.6em] -mb-[0.6em] px-[0.15em] -mx-[0.15em]">
               <motion.span
-                initial={{ y: "100%" }}
+                initial={{ y: 12 }}
                 animate={{ y: 0 }}
                 transition={{
-                  duration: 0.8,
+                  duration: 0.6,
                   ease: [0.16, 1, 0.3, 1],
-                  delay: delay + (wordIndex * 0.1) + (charIndex * 0.03)
+                  delay: delay + (wordIndex * 0.05) + (charIndex * 0.015)
                 }}
                 className="inline-block"
               >
@@ -256,6 +261,8 @@ const Hero = () => {
         <img 
           src="https://sefirot.com.ar/images/DyntvrTp.webp" 
           alt="Sefirot Background"
+          width={1280}
+          height={720}
           className="w-full h-full object-cover opacity-60"
           referrerPolicy="no-referrer"
         />
@@ -263,9 +270,9 @@ const Hero = () => {
       
       {/* Lateral Glassmorphism Panel anchored from the left */}
       <motion.div 
-        initial={{ x: -100, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ x: -32 }}
+        animate={{ x: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="absolute left-0 top-0 h-full w-full md:w-[480px] bg-stone-950/20 backdrop-blur-sm border-r border-white/10 z-10 flex flex-col justify-center px-8 md:px-16 pt-24 space-y-8 md:space-y-10"
       >
         <div className="overflow-visible">
@@ -273,33 +280,35 @@ const Hero = () => {
             <motion.img
               src="https://sefirot.com.ar/images/tThLGpfn.webp"
               alt="Sefirot Logo"
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
+              width={1280}
+              height={720}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
               className="h-28 md:h-40 w-auto object-contain"
               referrerPolicy="no-referrer"
             />
             <SplitText 
               text="desarrollos inmobiliarios" 
               className="text-stone-300 italic font-medium text-xl md:text-3xl block lowercase tracking-normal -mt-3 md:-mt-5" 
-              delay={0.4}
+              delay={0}
             />
           </h1>
         </div>
         
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
           className="text-base md:text-lg text-stone-200/90 leading-relaxed max-w-sm font-light"
         >
           Construimos espacios para disfrutar de la vida. Desarrollo y ejecución de edificios de categoría en la ciudad de Rosario con más de 20 años de trayectoria.
         </motion.p>
         
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
           className="flex flex-wrap gap-4 pt-2"
         >
           <MagneticButton>
@@ -349,7 +358,7 @@ interface ProjectCardProps {
   percentage?: string;
 }
 
-const RevealImage = ({ src, alt, className = "", delay = 0, layoutId }: { src: string, alt: string, className?: string, delay?: number, layoutId?: string }) => {
+const RevealImage = ({ src, alt, className = "", delay = 0, layoutId, width = 800, height = 800 }: { src: string, alt: string, className?: string, delay?: number, layoutId?: string, width?: number, height?: number }) => {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <motion.div
@@ -363,6 +372,8 @@ const RevealImage = ({ src, alt, className = "", delay = 0, layoutId }: { src: s
         <img 
           src={src} 
           alt={alt} 
+          width={width}
+          height={height}
           loading="lazy"
           className="w-full h-full object-cover"
           referrerPolicy="no-referrer"
@@ -392,6 +403,8 @@ const ProjectCard = ({ title, category, image, delay, badge, percentage }: Proje
         src={image} 
         alt={title} 
         delay={delay}
+        width={1280}
+        height={800}
         className="w-full h-full transition-all duration-1000 group-hover:scale-110 group-hover:rotate-1"
       />
 
@@ -768,6 +781,8 @@ const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string,
       <motion.img
         src={src}
         alt={alt}
+        width={533}
+        height={800}
         loading="lazy"
         style={{ y }}
         className="absolute inset-0 w-full h-[130%] object-cover"
@@ -1019,6 +1034,7 @@ const ProjectCarousel = () => {
           <div className="absolute left-0 top-1/2 -translate-y-1/2 z-30 transition-transform duration-500">
             <button 
               onClick={prev}
+              aria-label="Proyecto anterior"
               className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-all duration-500 bg-white shadow-xl hover:scale-110 active:scale-95 shrink-0"
             >
               <ChevronLeft size={20} />
@@ -1028,6 +1044,7 @@ const ProjectCarousel = () => {
           <div className="absolute right-0 top-1/2 -translate-y-1/2 z-30 transition-transform duration-500">
             <button 
               onClick={next}
+              aria-label="Proyecto siguiente"
               className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-900 hover:text-white transition-all duration-500 bg-white shadow-xl hover:scale-110 active:scale-95 shrink-0"
             >
               <ChevronRight size={20} />
@@ -1054,6 +1071,8 @@ const ProjectCarousel = () => {
                     <img 
                       src={item.url} 
                       alt={item.title} 
+                      width={800}
+                      height={800}
                       loading="lazy"
                       className="w-full h-full object-cover transition-all duration-500 ease-in-out"
                       referrerPolicy="no-referrer"
@@ -1086,6 +1105,8 @@ const DepartmentCard = ({ dept }: { dept: any; key?: any }) => {
         <img 
           src={dept.image} 
           alt={dept.type} 
+          width={1200}
+          height={750}
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
           referrerPolicy="no-referrer"
@@ -1192,7 +1213,10 @@ const DepartmentCard = ({ dept }: { dept: any; key?: any }) => {
                 Consultar
               </a>
             </MagneticButton>
-            <button className="w-16 h-16 rounded-2xl bg-stone-50 border border-stone-100 flex items-center justify-center text-stone-400 hover:text-primary hover:border-primary/30 transition-all group">
+            <button
+              aria-label={`Ver unidad Piso ${dept.floor} Unidad ${dept.unit} en Sefirot ${dept.building}`}
+              className="w-16 h-16 rounded-2xl bg-stone-50 border border-stone-100 flex items-center justify-center text-stone-400 hover:text-primary hover:border-primary/30 transition-all group"
+            >
               <ArrowUpRight size={20} className="group-hover:rotate-45 transition-transform" />
             </button>
           </div>
@@ -1838,6 +1862,8 @@ const ProjectsPage = () => {
                   <img 
                     src={CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id)?.url} 
                     alt={`Sefirot ${project.id}`}
+                    width={800}
+                    height={800}
                     loading="lazy"
                     className="w-full h-full object-contain"
                     referrerPolicy="no-referrer"
@@ -1899,6 +1925,7 @@ const ProjectsPage = () => {
             >
               <button 
                 onClick={() => setSelectedId(null)}
+                aria-label="Cerrar detalle del proyecto"
                 className="absolute top-8 right-8 z-[60] p-5 bg-white shadow-xl hover:bg-stone-50 rounded-full transition-all group scale-90 md:scale-100"
               >
                 <X size={24} className="group-hover:rotate-90 transition-transform duration-500" />
@@ -1916,6 +1943,8 @@ const ProjectsPage = () => {
                         transition={{ duration: 0.8, ease: "easeInOut" }}
                         src={allProjectImages[activeImageIndex]}
                         alt="Current Display"
+                        width={1200}
+                        height={900}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover"
                         referrerPolicy="no-referrer"
@@ -1994,6 +2023,8 @@ const ProjectsPage = () => {
                           <img 
                             src={img} 
                             alt={`Gallery ${i}`} 
+                            width={800}
+                            height={600}
                             loading="lazy"
                             className={`w-full h-full object-cover transition-transform duration-1000 ${activeImageIndex === i ? 'scale-110' : 'group-hover:scale-105'}`} 
                             referrerPolicy="no-referrer"
