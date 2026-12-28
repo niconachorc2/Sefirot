@@ -254,7 +254,7 @@ const Hero = () => {
         className="absolute inset-0 z-0"
       >
         <img 
-          src="https://i.postimg.cc/DyntvrTp/20221122-DJI-0135.jpg" 
+          src="https://sefirot.com.ar/images/DyntvrTp.webp" 
           alt="Sefirot Background"
           className="w-full h-full object-cover opacity-60"
           referrerPolicy="no-referrer"
@@ -271,7 +271,7 @@ const Hero = () => {
         <div className="overflow-visible">
           <h1 className="flex flex-col items-start">
             <motion.img
-              src="https://i.postimg.cc/tThLGpfn/Sefirot-2.png"
+              src="https://sefirot.com.ar/images/tThLGpfn.webp"
               alt="Sefirot Logo"
               initial={{ opacity: 0, scale: 0.8, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -363,6 +363,7 @@ const RevealImage = ({ src, alt, className = "", delay = 0, layoutId }: { src: s
         <img 
           src={src} 
           alt={alt} 
+          loading="lazy"
           className="w-full h-full object-cover"
           referrerPolicy="no-referrer"
         />
@@ -438,10 +439,10 @@ const ProjectCard = ({ title, category, image, delay, badge, percentage }: Proje
 
 const Projects = () => {
   const projects = [
-    { title: "las mejores vistas", category: "Rooftop", image: "https://i.postimg.cc/BQSGcc0v/1-P2604.jpg", delay: 0.1 },
-    { title: "Ubicaciones", category: "Residencial", image: "https://i.postimg.cc/cLMLsHyR/Generated-Image-May-17-2026-9-09PM.png", delay: 0.2 },
-    { title: "Interiores Premium", category: "Diseño", image: "https://i.postimg.cc/KzCSFzj3/Interior_piso_2.jpg", delay: 0.3 },
-    { title: "Experiencia", category: "Corporativo", image: "https://i.postimg.cc/50CKBm92/3_P2604.jpg", delay: 0.4 },
+    { title: "las mejores vistas", category: "Rooftop", image: "https://sefirot.com.ar/images/BQSGcc0v.webp", delay: 0.1 },
+    { title: "Ubicaciones", category: "Residencial", image: "https://sefirot.com.ar/images/cLMLsHyR.webp", delay: 0.2 },
+    { title: "Interiores Premium", category: "Diseño", image: "https://sefirot.com.ar/images/KzCSFzj3.webp", delay: 0.3 },
+    { title: "Experiencia", category: "Corporativo", image: "https://sefirot.com.ar/images/50CKBm92.webp", delay: 0.4 },
   ];
 
   return (
@@ -767,6 +768,7 @@ const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string,
       <motion.img
         src={src}
         alt={alt}
+        loading="lazy"
         style={{ y }}
         className="absolute inset-0 w-full h-[130%] object-cover"
         referrerPolicy="no-referrer"
@@ -789,7 +791,7 @@ const About = () => {
           >
             <div className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative">
               <ParallaxImage 
-                src="https://i.postimg.cc/ZnKCZ9Kd/DSC-8534.png" 
+                src="https://sefirot.com.ar/images/ZnKCZ9Kd.webp" 
                 alt="Sefirot Entrance" 
                 className="w-full h-full grayscale hover:grayscale-0 transition-all duration-1000"
               />
@@ -1052,6 +1054,7 @@ const ProjectCarousel = () => {
                     <img 
                       src={item.url} 
                       alt={item.title} 
+                      loading="lazy"
                       className="w-full h-full object-cover transition-all duration-500 ease-in-out"
                       referrerPolicy="no-referrer"
                     />
@@ -1083,6 +1086,7 @@ const DepartmentCard = ({ dept }: { dept: any; key?: any }) => {
         <img 
           src={dept.image} 
           alt={dept.type} 
+          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
           referrerPolicy="no-referrer"
         />
@@ -1363,15 +1367,15 @@ const Home = () => {
  * Cambia el enlace dentro de "url" por la imagen que desees para cada número.
  */
 const CIRCULAR_PROJECT_IMAGES = [
-  { id: 1, url: "https://i.postimg.cc/rsgnhkrp/Numeros-Sefirot-01.png", title: "Círculo Proyecto 1" },
-  { id: 2, url: "https://i.postimg.cc/nrTRdJDX/Numeros-Sefirot-02.png", title: "Círculo Proyecto 2" },
-  { id: 3, url: "https://i.postimg.cc/jqhFqzkB/Numeros-Sefirot-03.png", title: "Círculo Proyecto 3" },
-  { id: 4, url: "https://i.postimg.cc/ZYLMYrD1/Numeros-Sefirot-04.png", title: "Círculo Proyecto 4" },
-  { id: 5, url: "https://i.postimg.cc/L4Vb4zbd/Numeros-Sefirot-05.png", title: "Círculo Proyecto 5" },
-  { id: 6, url: "https://i.postimg.cc/Kc5Hcnsw/Numeros-Sefirot-06.png", title: "Círculo Proyecto 6" },
-  { id: 7, url: "https://i.postimg.cc/RVVbWNkN/Numeros-Sefirot-07.png", title: "Círculo Proyecto 7" },
-  { id: 8, url: "https://i.postimg.cc/wMFfWpmM/Numeros-Sefirot-08.png", title: "Círculo Proyecto 8" },
-  { id: 9, url: "https://i.postimg.cc/yxnQfHZk/Numeros-Sefirot-09.png", title: "Círculo Proyecto 9" },
+  { id: 1, url: "https://sefirot.com.ar/images/rsgnhkrp.webp", title: "Círculo Proyecto 1" },
+  { id: 2, url: "https://sefirot.com.ar/images/nrTRdJDX.webp", title: "Círculo Proyecto 2" },
+  { id: 3, url: "https://sefirot.com.ar/images/jqhFqzkB.webp", title: "Círculo Proyecto 3" },
+  { id: 4, url: "https://sefirot.com.ar/images/ZYLMYrD1.webp", title: "Círculo Proyecto 4" },
+  { id: 5, url: "https://sefirot.com.ar/images/L4Vb4zbd.webp", title: "Círculo Proyecto 5" },
+  { id: 6, url: "https://sefirot.com.ar/images/Kc5Hcnsw.webp", title: "Círculo Proyecto 6" },
+  { id: 7, url: "https://sefirot.com.ar/images/RVVbWNkN.webp", title: "Círculo Proyecto 7" },
+  { id: 8, url: "https://sefirot.com.ar/images/wMFfWpmM.webp", title: "Círculo Proyecto 8" },
+  { id: 9, url: "https://sefirot.com.ar/images/yxnQfHZk.webp", title: "Círculo Proyecto 9" },
 ];
 
 /**
@@ -1392,7 +1396,7 @@ const DEPARTMENTS_LIST = [
     supBalcon: '6,05', 
     supPatio: '15,75',
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/bNj0ZSgh/LIVING-COMEDOR-PISO-01-2.png' 
+    image: 'https://sefirot.com.ar/images/bNj0ZSgh.webp' 
   },
   { 
     id: 913, 
@@ -1406,7 +1410,7 @@ const DEPARTMENTS_LIST = [
     supBalcon: '6,3', 
     supPatio: '36,65',
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/R0gzYWLr/HALL-INGRESO-2.png' 
+    image: 'https://sefirot.com.ar/images/R0gzYWLr.webp' 
   },
   { 
     id: 922, 
@@ -1419,7 +1423,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '52,7', 
     supBalcon: '6,05', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/fTh7VSCQ/PISO-4-DORMITORIO.png' 
+    image: 'https://sefirot.com.ar/images/fTh7VSCQ.webp' 
   },
   { 
     id: 923, 
@@ -1432,7 +1436,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '45,1', 
     supBalcon: '6,3', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/8CZVY7Bq/QUINCHO-2.png' 
+    image: 'https://sefirot.com.ar/images/8CZVY7Bq.webp' 
   },
   { 
     id: 931, 
@@ -1445,7 +1449,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '44,75', 
     supBalcon: '6,05', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/8PVd7f4V/PISO-04.png' 
+    image: 'https://sefirot.com.ar/images/8PVd7f4V.webp' 
   },
   { 
     id: 933, 
@@ -1458,7 +1462,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '45,1', 
     supBalcon: '6,3', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/Wb6GgpYR/QUINCHO-1.png' 
+    image: 'https://sefirot.com.ar/images/Wb6GgpYR.webp' 
   },
   { 
     id: 952, 
@@ -1471,7 +1475,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '77', 
     supBalcon: '9,45', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/VLc9J0gY/PISO-9.png' 
+    image: 'https://sefirot.com.ar/images/VLc9J0gY.webp' 
   },
   { 
     id: 981, 
@@ -1484,7 +1488,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '73,45', 
     supBalcon: '9,25', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/BQG5jPp9/PISO-9-2.png' 
+    image: 'https://sefirot.com.ar/images/BQG5jPp9.webp' 
   },
   { 
     id: 982, 
@@ -1497,7 +1501,7 @@ const DEPARTMENTS_LIST = [
     supCubiertos: '65,05', 
     supBalcon: '21,4', 
     status: 'Proyecto en pozo', 
-    image: 'https://i.postimg.cc/8CZVY7Bq/QUINCHO-2.png' 
+    image: 'https://sefirot.com.ar/images/8CZVY7Bq.webp' 
   },
   
   // SEFIROT 8 (M. Rodríguez 1680) - Proyecto con entrega proxima
@@ -1513,7 +1517,7 @@ const DEPARTMENTS_LIST = [
     supBalcon: '12', 
     supTerrazaParrilla: '8',
     status: 'Proyecto con entrega proxima', 
-    image: 'https://i.postimg.cc/LX48YdNn/SEF8-EXTERIOR-P3-BALCON-OFICINA.jpg' 
+    image: 'https://sefirot.com.ar/images/LX48YdNn.webp' 
   },
   { 
     id: 871, 
@@ -1527,7 +1531,7 @@ const DEPARTMENTS_LIST = [
     supBalcon: '12', 
     supTerrazaParrilla: '8',
     status: 'Proyecto con entrega proxima', 
-    image: 'https://i.postimg.cc/C584Wj4s/PISO-6-2-DORM.png' 
+    image: 'https://sefirot.com.ar/images/C584Wj4s.webp' 
   },
   { 
     id: 881, 
@@ -1541,7 +1545,7 @@ const DEPARTMENTS_LIST = [
     supBalcon: '12', 
     supTerrazaParrilla: '8',
     status: 'Proyecto con entrega proxima', 
-    image: 'https://i.postimg.cc/nLGLhVYJ/SEF8-EXTERIOR-CONTRAFRENTE-01.jpg' 
+    image: 'https://sefirot.com.ar/images/nLGLhVYJ.webp' 
   },
   
   // SEFIROT 7 (Ov. Lagos 1269) - Disponible (única unidad disponible: 10-02)
@@ -1552,7 +1556,7 @@ const DEPARTMENTS_LIST = [
     unit: '02', 
     type: '', // Completar tipología exacta si corresponde
     status: 'Disponible', 
-    image: 'https://i.postimg.cc/GpZdcRCp/Whats-App-Image-2026-04-22-at-15-11-49.jpg' 
+    image: 'https://sefirot.com.ar/images/GpZdcRCp.webp' 
   },
 ];
 
@@ -1568,13 +1572,13 @@ const PROJECTS_LIST = [
     title: "Sefirot 1",
     address: "RODRIGUEZ 1694",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/cLMLsHyR/Generated-Image-May-17-2026-9-09PM.png",
+    mainImage: "https://sefirot.com.ar/images/cLMLsHyR.webp",
     description: "Donde el diseño se encuentra con la armonía. Ubicado en una esquina privilegiada, este proyecto destaca por su aprovechamiento integral de la luz y una arquitectura que dialoga con el entorno residencial. Ideal para quienes buscan tranquilidad sin alejarse del pulso urbano.",
     gallery: [
-      "https://i.postimg.cc/tCqHttjC/01.jpg",
-      "https://i.postimg.cc/xTfSyy21/3-P2604.jpg",
-      "https://i.postimg.cc/ZKbhFFSp/DSC-0557.jpg",
-      "https://i.postimg.cc/BQSGcc0v/1-P2604.jpg",
+      "https://sefirot.com.ar/images/tCqHttjC.webp",
+      "https://sefirot.com.ar/images/xTfSyy21.webp",
+      "https://sefirot.com.ar/images/ZKbhFFSp.webp",
+      "https://sefirot.com.ar/images/BQSGcc0v.webp",
     ]
   },
   {
@@ -1582,13 +1586,13 @@ const PROJECTS_LIST = [
     title: "Sefirot 2",
     address: "9 DE JULIO 1547",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/3Jkrzb7k/Generated-Image-May-24-2026-5-59PM.png",
+    mainImage: "https://sefirot.com.ar/images/3Jkrzb7k.webp",
     description: "Modernidad en el corazón de la ciudad. Una propuesta pensada para el ritmo de vida actual. Espacios funcionales con terminaciones de alta gama, situados en un punto estratégico que conecta la comodidad del centro con la calidez de un barrio tradicional.",
     gallery: [
-      "https://i.postimg.cc/t45nBDTq/DSC-9189.jpg",
-      "https://i.postimg.cc/5tXWrNWy/Generated-Image-June-08-2026-2-14PM.png",
-      "https://i.postimg.cc/251Nt8N3/Generated-Image-June-08-2026-2-15PM.png",
-      "https://i.postimg.cc/Gp4nfhn2/Generated-Image-June-08-2026-2-15PM-(1).png",
+      "https://sefirot.com.ar/images/t45nBDTq.webp",
+      "https://sefirot.com.ar/images/5tXWrNWy.webp",
+      "https://sefirot.com.ar/images/251Nt8N3.webp",
+      "https://sefirot.com.ar/images/Gp4nfhn2.webp",
     ]
   },
   {
@@ -1596,13 +1600,13 @@ const PROJECTS_LIST = [
     title: "Sefirot 3",
     address: "MARTIN RODRIGUEZ 1665",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/T1VrjD4T/Generated-Image-May-17-2026-9-42PM.png",
+    mainImage: "https://sefirot.com.ar/images/T1VrjD4T.webp",
     description: "Sofisticación y confort térmico. Este edificio redefine la experiencia de vivir en el centro-norte. Con una estética vanguardista y materiales de alta calidad, SEF 3 ofrece ambientes amplios diseñados para maximizar la entrada de aire y luz natural.",
     gallery: [
-      "https://i.postimg.cc/zBhR7YTh/DSC-2506.jpg",
-      "https://i.postimg.cc/C18f7pbb/DSC-2564.jpg",
-      "https://i.postimg.cc/vBp44NPV/20200709-115824.jpg",
-      "https://i.postimg.cc/zf6gTGHC/DSC-2602.jpg",
+      "https://sefirot.com.ar/images/zBhR7YTh.webp",
+      "https://sefirot.com.ar/images/C18f7pbb.webp",
+      "https://sefirot.com.ar/images/vBp44NPV.webp",
+      "https://sefirot.com.ar/images/zf6gTGHC.webp",
     ]
   },
   {
@@ -1610,14 +1614,14 @@ const PROJECTS_LIST = [
     title: "Sefirot 4",
     address: "MONTEVIDEO 2517",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/6q5t3d6v/DSC-4656vale.jpg",
+    mainImage: "https://sefirot.com.ar/images/6q5t3d6v.webp",
     description: "Equilibrio entre lo clásico y lo contemporáneo. Situado en una zona de gran crecimiento, este proyecto combina una fachada impactante con interiores minimalistas. Es la síntesis perfecta de espacialidad y diseño, pensado para quienes valoran los detalles constructivos.",
     gallery: [
-      "https://i.postimg.cc/j5hRt8T5/8.jpg",
-      "https://i.postimg.cc/MHKqTyZR/DSC-4667.jpg",
-      "https://i.postimg.cc/hPRJgNQQ/IMG-20200524-WA0035.jpg",
-      "https://i.postimg.cc/7YrCDjJ4/9-M2517.jpg",
-      "https://i.postimg.cc/hPRJgNQB/3-M2517.jpg",
+      "https://sefirot.com.ar/images/j5hRt8T5.webp",
+      "https://sefirot.com.ar/images/MHKqTyZR.webp",
+      "https://sefirot.com.ar/images/hPRJgNQQ.webp",
+      "https://sefirot.com.ar/images/7YrCDjJ4.webp",
+      "https://sefirot.com.ar/images/hPRJgNQB.webp",
     ]
   },
   {
@@ -1625,18 +1629,18 @@ const PROJECTS_LIST = [
     title: "Sefirot 5",
     address: "PELLEGRINI 2618",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/QxNSdWSW/Generated-Image-May-24-2026-6-58PM.png",
+    mainImage: "https://sefirot.com.ar/images/QxNSdWSW.webp",
     description: "Vida urbana con vistas inmejorables. Ubicado sobre una de las arterias más importantes de Rosario, SEF 5 ofrece una conexión directa con la recreación y los servicios. Arquitectura de alta gama con un enfoque en la durabilidad y el estilo de vida cosmopolita.",
     gallery: [
-      "https://i.postimg.cc/Qtfvfvs5/Azotea-2.jpg",
-      "https://i.postimg.cc/3JsVfXMP/Ingreso-1.jpg",
-      "https://i.postimg.cc/cJmzJPK0/Interior-piso-2.jpg",
-      "https://i.postimg.cc/NFWJVcn8/6.jpg",
-      "https://i.postimg.cc/qRnk5MLG/5.jpg",
-      "https://i.postimg.cc/d1dqxtB2/3.jpg",
-      "https://i.postimg.cc/3RpKcJBB/Azotea-1.jpg",
-      "https://i.postimg.cc/rmW8PFJr/2.jpg",
-      "https://i.postimg.cc/fLXwrTKx/Ingreso-2.jpg",
+      "https://sefirot.com.ar/images/Qtfvfvs5.webp",
+      "https://sefirot.com.ar/images/3JsVfXMP.webp",
+      "https://sefirot.com.ar/images/cJmzJPK0.webp",
+      "https://sefirot.com.ar/images/NFWJVcn8.webp",
+      "https://sefirot.com.ar/images/qRnk5MLG.webp",
+      "https://sefirot.com.ar/images/d1dqxtB2.webp",
+      "https://sefirot.com.ar/images/3RpKcJBB.webp",
+      "https://sefirot.com.ar/images/rmW8PFJr.webp",
+      "https://sefirot.com.ar/images/fLXwrTKx.webp",
     ]
   },
   {
@@ -1644,21 +1648,21 @@ const PROJECTS_LIST = [
     title: "Sefirot 6",
     address: "AV. OVIDIO LAGOS 1141",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/nrYWWxzy/Generated-Image-May-24-2026-6-05PM.png",
+    mainImage: "https://sefirot.com.ar/images/nrYWWxzy.webp",
     description: "Innovación en cada metro cuadrado. Un proyecto que destaca por su geometría limpia y soluciones espaciales inteligentes. SEF 6 es la opción ideal para inversores y residentes que buscan una ubicación dinámica con un estándar de construcción superior.",
     gallery: [
-      "https://i.postimg.cc/2jBPQcMW/DJI-0025.jpg",
-      "https://i.postimg.cc/Pf8BW39Y/DJI-0033.jpg",
-      "https://i.postimg.cc/YqKTbNBJ/MG-3652-HDR.jpg",
-      "https://i.postimg.cc/D0GNZsRs/MG-3664-HDR.jpg",
-      "https://i.postimg.cc/J0XFnJST/MG-3670-HDR.jpg",
-      "https://i.postimg.cc/GmCW47L7/MG-3628-HDR.jpg",
-      "https://i.postimg.cc/s2nq03pH/MG-3643-HDR.jpg",
-      "https://i.postimg.cc/438qFXzz/MG-3637-HDR.jpg",
-      "https://i.postimg.cc/ZqYXcWyR/MG-3634-HDR.jpg",
-      "https://i.postimg.cc/sftdrfbY/MG-3181-HDR.jpg",
-      "https://i.postimg.cc/xjWD2jB4/MG-3609.jpg",
-      "https://i.postimg.cc/mZ0fsZKV/MG-3622-HDR.jpg",
+      "https://sefirot.com.ar/images/2jBPQcMW.webp",
+      "https://sefirot.com.ar/images/Pf8BW39Y.webp",
+      "https://sefirot.com.ar/images/YqKTbNBJ.webp",
+      "https://sefirot.com.ar/images/D0GNZsRs.webp",
+      "https://sefirot.com.ar/images/J0XFnJST.webp",
+      "https://sefirot.com.ar/images/GmCW47L7.webp",
+      "https://sefirot.com.ar/images/s2nq03pH.webp",
+      "https://sefirot.com.ar/images/438qFXzz.webp",
+      "https://sefirot.com.ar/images/ZqYXcWyR.webp",
+      "https://sefirot.com.ar/images/sftdrfbY.webp",
+      "https://sefirot.com.ar/images/xjWD2jB4.webp",
+      "https://sefirot.com.ar/images/mZ0fsZKV.webp",
     ]
   },
   {
@@ -1666,22 +1670,22 @@ const PROJECTS_LIST = [
     title: "Sefirot 7",
     address: "AV. OVIDIO LAGOS 1261",
     category: "Desarrollo Inmobiliario",
-    mainImage: "https://i.postimg.cc/brHg6tQX/678.png",
+    mainImage: "https://sefirot.com.ar/images/brHg6tQX.webp",
     description: "El estándar de calidad que estabas buscando. Continuando con nuestra línea de excelencia sobre Av. Ovidio Lagos, este edificio se centra en la amplitud de sus ambientes y la selección de materiales nobles, garantizando una inversión segura y una habitabilidad excepcional.",
     gallery: [
-      "https://i.postimg.cc/gks483zR/IMG-20250530-WA0084.jpg",
-      "https://i.postimg.cc/6q0VVNXp/IMG-20250530-WA0056.jpg",
-      "https://i.postimg.cc/7ZtqW7tp/FACHADA.jpg",
-      "https://i.postimg.cc/6Q7BJ3FP/FACHADA.jpg",
-      "https://i.postimg.cc/Mp3zFRrk/HALL-INGRESO.jpg",
-      "https://i.postimg.cc/5tZbxJVQ/HALL-INGRESO.png",
-      "https://i.postimg.cc/QMBjGtRr/HALL-INGRESO-2.png",
-      "https://i.postimg.cc/FK2N9v4c/PILETA.png",
-      "https://i.postimg.cc/0N69RQLS/QUINCHO-2.jpg",
-      "https://i.postimg.cc/GpZdcRCp/Whats-App-Image-2026-04-22-at-15-11-49.jpg",
-      "https://i.postimg.cc/k5V734k6/Whats-App-Image-2026-04-22-at-15-11-49-(1).jpg",
-      "https://i.postimg.cc/Dztn2hTW/Whats-App-Image-2026-04-22-at-15-11-50.jpg",
-      "https://i.postimg.cc/TPZfRx6L/Whats-App-Image-2026-04-22-at-15-11-50-(1).jpg",
+      "https://sefirot.com.ar/images/gks483zR.webp",
+      "https://sefirot.com.ar/images/6q0VVNXp.webp",
+      "https://sefirot.com.ar/images/7ZtqW7tp.webp",
+      "https://sefirot.com.ar/images/6Q7BJ3FP.webp",
+      "https://sefirot.com.ar/images/Mp3zFRrk.webp",
+      "https://sefirot.com.ar/images/5tZbxJVQ.webp",
+      "https://sefirot.com.ar/images/QMBjGtRr.webp",
+      "https://sefirot.com.ar/images/FK2N9v4c.webp",
+      "https://sefirot.com.ar/images/0N69RQLS.webp",
+      "https://sefirot.com.ar/images/GpZdcRCp.webp",
+      "https://sefirot.com.ar/images/k5V734k6.webp",
+      "https://sefirot.com.ar/images/Dztn2hTW.webp",
+      "https://sefirot.com.ar/images/TPZfRx6L.webp",
     ]
   },
   {
@@ -1690,19 +1694,19 @@ const PROJECTS_LIST = [
     address: "RODRIGUEZ 1680",
     category: "Desarrollo Inmobiliario",
     badge: "EN CONSTRUCCIÓN",
-    mainImage: "https://i.postimg.cc/HLFsYw2L/Generated-Image-May-24-2026-6-07PM.png",
+    mainImage: "https://sefirot.com.ar/images/HLFsYw2L.webp",
     description: "Exclusividad y diseño de autor. A pasos de los principales parques de la ciudad, SEF 8 propone una arquitectura abierta y luminosa. Cada unidad refleja nuestro compromiso con las terminaciones de lujo y la optimización de los espacios comunes.",
     gallery: [
-      "https://i.postimg.cc/nLGLhVYJ/SEF8-EXTERIOR-CONTRAFRENTE-01.jpg",
-      "https://i.postimg.cc/wvxjyK09/SEF8-EXTERIOR-INGRESO-PB-01.jpg",
-      "https://i.postimg.cc/HL9LkW4W/SEF8-EXTERIOR-INGRESO-PB-02.jpg",
-      "https://i.postimg.cc/LX48YdNn/SEF8-EXTERIOR-P3-BALCON-OFICINA.jpg",
-      "https://i.postimg.cc/J0XQ9bQk/PISO-4MONO-copia.png",
-      "https://i.postimg.cc/C584Wj4s/PISO-6-2-DORM.png",
-      "https://i.postimg.cc/3NGZPgZR/SEF8-INTERIOR-COCHERAS-01.jpg",
-      "https://i.postimg.cc/tTw5SrFW/SEF8-INTERIOR-COCHERAS-02.jpg",
-      "https://i.postimg.cc/xChRxsLb/SEF8-INTERIOR-OFICINA-01.jpg",
-      "https://i.postimg.cc/D0GctqcW/SEF8-P9-1-DORMITORIO.jpg",
+      "https://sefirot.com.ar/images/nLGLhVYJ.webp",
+      "https://sefirot.com.ar/images/wvxjyK09.webp",
+      "https://sefirot.com.ar/images/HL9LkW4W.webp",
+      "https://sefirot.com.ar/images/LX48YdNn.webp",
+      "https://sefirot.com.ar/images/J0XQ9bQk.webp",
+      "https://sefirot.com.ar/images/C584Wj4s.webp",
+      "https://sefirot.com.ar/images/3NGZPgZR.webp",
+      "https://sefirot.com.ar/images/tTw5SrFW.webp",
+      "https://sefirot.com.ar/images/xChRxsLb.webp",
+      "https://sefirot.com.ar/images/D0GctqcW.webp",
     ]
   },
   {
@@ -1711,19 +1715,19 @@ const PROJECTS_LIST = [
     address: "MONTEVIDEO 1876",
     category: "Desarrollo Inmobiliario",
     badge: "EN CONSTRUCCIÓN",
-    mainImage: "https://i.postimg.cc/8CZVY7Bq/QUINCHO-2.png",
+    mainImage: "https://sefirot.com.ar/images/8CZVY7Bq.webp",
     description: "Tu refugio en el centro de Rosario. Una propuesta que prioriza la intimidad y el confort. Con una ubicación estratégica cerca de facultades y centros comerciales, este edificio equilibra la funcionalidad con el sello estético característico de Sefirot.",
     gallery: [
-      "https://i.postimg.cc/R0gzYWLr/HALL-INGRESO-2.png",
-      "https://i.postimg.cc/d0sYn2rq/PISO-9-1.png",
-      "https://i.postimg.cc/9fLjkDYc/QUINCHO-3.png",
-      "https://i.postimg.cc/bNj0ZSgh/LIVING-COMEDOR-PISO-01-2.png",
-      "https://i.postimg.cc/8PVd7f4V/PISO-04.png",
-      "https://i.postimg.cc/fTh7VSCQ/PISO-4-DORMITORIO.png",
-      "https://i.postimg.cc/VLc9J0gY/PISO-9.png",
-      "https://i.postimg.cc/BQG5jPp9/PISO-9-2.png",
-      "https://i.postimg.cc/Wb6GgpYR/QUINCHO-1.png",
-      "https://i.postimg.cc/kXFQKMY3/QUINCHO-3.png",
+      "https://sefirot.com.ar/images/R0gzYWLr.webp",
+      "https://sefirot.com.ar/images/d0sYn2rq.webp",
+      "https://sefirot.com.ar/images/9fLjkDYc.webp",
+      "https://sefirot.com.ar/images/bNj0ZSgh.webp",
+      "https://sefirot.com.ar/images/8PVd7f4V.webp",
+      "https://sefirot.com.ar/images/fTh7VSCQ.webp",
+      "https://sefirot.com.ar/images/VLc9J0gY.webp",
+      "https://sefirot.com.ar/images/BQG5jPp9.webp",
+      "https://sefirot.com.ar/images/Wb6GgpYR.webp",
+      "https://sefirot.com.ar/images/kXFQKMY3.webp",
     ]
   },
   {
@@ -1731,15 +1735,15 @@ const PROJECTS_LIST = [
     title: "Sefirot Viviendas",
     address: "Vida Club de Campo",
     category: "Desarrollo Residencial",
-    mainImage: "https://i.postimg.cc/Hn4Ghg1c/Casa-moderna-iluminada-de-noche.png",
+    mainImage: "https://sefirot.com.ar/images/Hn4Ghg1c.webp",
     description: "Arquitectura a medida en un entorno natural único. Con esta vivienda diseñada y construida íntegramente a medida en Vida Club de Campo, inauguramos una nueva etapa llevando el sello estético y la excelencia constructiva de Sefirot al mundo de las casas unifamiliares. Espacios amplios, líneas contemporáneas y terminaciones de alta gama pensadas para disfrutar cada detalle en Funes.",
     gallery: [
-      "https://i.postimg.cc/Wz6RHvct/Fachada-moderna-iluminada-de-noche.png",
-      "https://i.postimg.cc/hvbF5BR4/Atrio-moderno-con-escaleras-y-bambu.png",
-      "https://i.postimg.cc/L5MKDs7c/Patio-moderno-con-salon-exterior.png",
-      "https://i.postimg.cc/PJksyqc9/Terraza-minimalista-al-anochecer.png",
-      "https://i.postimg.cc/0jqRnN3h/Rincon-moderno-bajo-la-escalera.png",
-      "https://i.postimg.cc/ZnhtHqg1/Estudio-minimalista-con-espejos-iluminados-y-tatamis-negros.png",
+      "https://sefirot.com.ar/images/Wz6RHvct.webp",
+      "https://sefirot.com.ar/images/hvbF5BR4.webp",
+      "https://sefirot.com.ar/images/L5MKDs7c.webp",
+      "https://sefirot.com.ar/images/PJksyqc9.webp",
+      "https://sefirot.com.ar/images/0jqRnN3h.webp",
+      "https://sefirot.com.ar/images/ZnhtHqg1.webp",
     ]
   }
 ];
@@ -1834,6 +1838,7 @@ const ProjectsPage = () => {
                   <img 
                     src={CIRCULAR_PROJECT_IMAGES.find(img => img.id === project.id)?.url} 
                     alt={`Sefirot ${project.id}`}
+                    loading="lazy"
                     className="w-full h-full object-contain"
                     referrerPolicy="no-referrer"
                   />
@@ -1911,6 +1916,7 @@ const ProjectsPage = () => {
                         transition={{ duration: 0.8, ease: "easeInOut" }}
                         src={allProjectImages[activeImageIndex]}
                         alt="Current Display"
+                        loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />
@@ -1988,6 +1994,7 @@ const ProjectsPage = () => {
                           <img 
                             src={img} 
                             alt={`Gallery ${i}`} 
+                            loading="lazy"
                             className={`w-full h-full object-cover transition-transform duration-1000 ${activeImageIndex === i ? 'scale-110' : 'group-hover:scale-105'}`} 
                             referrerPolicy="no-referrer"
                           />
