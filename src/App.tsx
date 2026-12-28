@@ -36,6 +36,18 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
   const navLinks = [
     { name: 'Inicio', href: '/' },
     { name: 'Proyectos', href: '/proyectos' },
@@ -44,7 +56,8 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled || !isHomePage ? 'py-4 glass shadow-sm' : 'py-8 bg-transparent'}`}>
+    <>
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled || !isHomePage ? 'py-4 glass shadow-sm' : 'py-8 bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
@@ -117,6 +130,7 @@ const Navbar = () => {
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
+      </nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -167,7 +181,7 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 };
 
@@ -1323,14 +1337,14 @@ const About = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6, duration: 1 }}
-              className="absolute -bottom-12 -right-12 hidden md:block"
+              className="absolute -bottom-8 right-4 md:-bottom-12 md:-right-12 max-w-[calc(100%-2rem)]"
             >
               <motion.div
                 animate={prefersReducedMotion ? undefined : { y: [0, -9, 0], rotate: [0, -0.9, 0, 0.9, 0] }}
                 transition={{ duration: 5, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-                className="glass p-10 rounded-[2rem] shadow-2xl border-white/40"
+                className="glass p-6 md:p-10 rounded-[2rem] shadow-2xl border-white/40"
               >
-                <p className="text-6xl font-bold text-primary mb-1 tracking-tighter">
+                <p className="text-5xl md:text-6xl font-bold text-primary mb-1 tracking-tighter">
                   <Counter value="20+" />
                 </p>
                 <p className="text-[10px] uppercase tracking-[0.4em] font-black text-stone-500">Años de Trayectoria</p>
