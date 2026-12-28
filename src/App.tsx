@@ -159,7 +159,7 @@ const Navbar = () => {
                 <Link
                   to={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-4xl font-bold hover:text-primary transition-colors uppercase tracking-[0.2em]"
+                  className="text-3xl sm:text-4xl font-bold hover:text-primary transition-colors uppercase tracking-[0.12em] sm:tracking-[0.2em]"
                 >
                   {link.name}
                 </Link>
@@ -1359,7 +1359,7 @@ const About = () => {
               viewport={{ once: true }}
             >
               <span className="text-primary font-black uppercase tracking-[0.5em] text-[10px] mb-6 block">Nuestra Esencia</span>
-              <RevealText className="text-6xl md:text-7xl font-bold tracking-tighter leading-tight">
+              <RevealText className="text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
                 Construimos <br /> con <span className="italic font-light">Propósito.</span>
               </RevealText>
             </motion.div>
