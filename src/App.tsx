@@ -39,6 +39,7 @@ const Navbar = () => {
     { name: 'Inicio', href: '/' },
     { name: 'Proyectos', href: '/proyectos' },
     { name: 'Departamentos', href: '/departamentos' },
+    { name: 'Ubicaciones', href: '/ubicaciones' },
   ];
 
   return (
@@ -2062,6 +2063,29 @@ const ProjectsPage = () => {
   );
 };
 
+const LocationsPage = () => {
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    <main className="bg-stone-50 pt-[68px] md:pt-[80px]">
+      <iframe
+        src="https://sefirot.com.ar/mapa/mapa-obras.html"
+        title="Mapa de ubicaciones de las obras de Sefirot"
+        allow="fullscreen"
+        className="w-full border-0 block"
+        style={{ height: isMobile ? 'calc(100dvh - 68px)' : 'calc(100dvh - 80px)', minHeight: 480 }}
+      />
+    </main>
+  );
+};
+
 export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -2084,6 +2108,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/proyectos" element={<ProjectsPage />} />
           <Route path="/departamentos" element={<DepartmentsPage />} />
+          <Route path="/ubicaciones" element={<LocationsPage />} />
         </Routes>
         <Footer />
       </div>
