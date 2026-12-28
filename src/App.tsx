@@ -281,7 +281,6 @@ const Hero = () => {
 
     let rafId = 0;
     let fadeTimer = 0;
-    let doneTimer = 0;
     let cancelled = false;
     let imageReady = false;
     const startTime = performance.now();
@@ -316,10 +315,6 @@ const Hero = () => {
         if (cancelled) return;
         setPreloaderPhase('curtain');
         setHeroEntered(true);
-        doneTimer = window.setTimeout(() => {
-          if (cancelled) return;
-          setPreloaderPhase('done');
-        }, 1150);
       }, 240);
     };
 
@@ -357,19 +352,35 @@ const Hero = () => {
       cancelled = true;
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(fadeTimer);
-      window.clearTimeout(doneTimer);
     };
   }, [preloaderPhase]);
 
-  // Lock body scroll while preloader curtain is active
+  // Complete preloader after curtain slide-up finishes
+  useEffect(() => {
+    if (preloaderPhase !== 'curtain') return;
+    const t = window.setTimeout(() => setPreloaderPhase('done'), 1150);
+    return () => window.clearTimeout(t);
+  }, [preloaderPhase]);
+
+  // Safety net: force preloader to finish after 8s from mount
+  useEffect(() => {
+    const safetyTimer = window.setTimeout(() => {
+      setPreloaderPhase((prev) => (prev !== 'done' ? 'done' : prev));
+      setHeroEntered(true);
+    }, 8000);
+    return () => window.clearTimeout(safetyTimer);
+  }, []);
+
+  // Lock body scroll while preloader curtain is active, and restore when done
   useEffect(() => {
     if (preloaderPhase !== 'done') {
-      const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
+    } else {
+      document.body.style.overflow = '';
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [preloaderPhase]);
 
   // Sticky scroll progress & spring smoothing
