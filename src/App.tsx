@@ -872,14 +872,20 @@ const RevealImage = ({ src, alt, className = "", delay = 0, layoutId, width = 80
 };
 
 const ProjectCard = ({ title, category, image, delay, badge, percentage }: ProjectCardProps) => {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 100 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] cursor-pointer bg-stone-200"
     >
+      <motion.div
+        animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], rotate: [0, 0.7, 0, -0.7, 0] }}
+        transition={{ duration: 5.2 + delay * 2, delay: delay * 1.4, repeat: Infinity, ease: "easeInOut" }}
+        className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] cursor-pointer bg-stone-200 shadow-2xl"
+      >
       <RevealImage 
         src={image} 
         alt={title} 
@@ -927,6 +933,7 @@ const ProjectCard = ({ title, category, image, delay, badge, percentage }: Proje
           <div className="w-12 h-1 bg-primary rounded-full" />
         </div>
       </div>
+      </motion.div>
     </motion.div>
   );
 };
@@ -1274,6 +1281,8 @@ const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string,
 };
 
 const About = () => {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
   return (
     <SectionWrapper id="nosotros" className="py-40 px-6 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto">
@@ -1285,7 +1294,11 @@ const About = () => {
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="relative group"
           >
-            <div className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative">
+            <motion.div
+              animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], rotate: [0, 0.7, 0, -0.7, 0] }}
+              transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+              className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative"
+            >
               <ParallaxImage 
                 src="https://sefirot.com.ar/images/ZnKCZ9Kd.webp" 
                 alt="Sefirot Entrance" 
@@ -1293,18 +1306,24 @@ const About = () => {
               />
               <div className="absolute inset-0 bg-primary/30 mix-blend-color pointer-events-none group-hover:opacity-0 transition-all duration-1000" />
               <div className="absolute inset-0 bg-primary/10 mix-blend-multiply pointer-events-none group-hover:opacity-0 transition-all duration-1000" />
-            </div>
+            </motion.div>
             <motion.div 
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6, duration: 1 }}
-              className="absolute -bottom-12 -right-12 glass p-10 rounded-[2rem] hidden md:block shadow-2xl border-white/40"
+              className="absolute -bottom-12 -right-12 hidden md:block"
             >
-              <p className="text-6xl font-bold text-primary mb-1 tracking-tighter">
-                <Counter value="20+" />
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.4em] font-black text-stone-500">Años de Trayectoria</p>
+              <motion.div
+                animate={prefersReducedMotion ? undefined : { y: [0, -9, 0], rotate: [0, -0.9, 0, 0.9, 0] }}
+                transition={{ duration: 5, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
+                className="glass p-10 rounded-[2rem] shadow-2xl border-white/40"
+              >
+                <p className="text-6xl font-bold text-primary mb-1 tracking-tighter">
+                  <Counter value="20+" />
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-stone-500">Años de Trayectoria</p>
+              </motion.div>
             </motion.div>
           </motion.div>
 
@@ -1346,20 +1365,30 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="p-8 rounded-3xl bg-stone-50 border border-stone-100"
               >
-                <h4 className="text-lg font-bold mb-3 uppercase tracking-widest">Misión</h4>
-                <p className="text-stone-500 text-sm leading-relaxed">Fusionar la innovación tecnológica con la calidez humana en cada estructura.</p>
+                <motion.div
+                  animate={prefersReducedMotion ? undefined : { y: [0, -6, 0], rotate: [0, 0.6, 0, -0.6, 0] }}
+                  transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
+                  className="p-8 rounded-3xl bg-stone-50 border border-stone-100 h-full"
+                >
+                  <h4 className="text-lg font-bold mb-3 uppercase tracking-widest">Misión</h4>
+                  <p className="text-stone-500 text-sm leading-relaxed">Fusionar la innovación tecnológica con la calidez humana en cada estructura.</p>
+                </motion.div>
               </motion.div>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
-                className="p-8 rounded-3xl bg-stone-50 border border-stone-100"
               >
-                <h4 className="text-lg font-bold mb-3 uppercase tracking-widest">Visión</h4>
-                <p className="text-stone-500 text-sm leading-relaxed">Ser el referente global de arquitectura sustentable y de lujo accesible.</p>
+                <motion.div
+                  animate={prefersReducedMotion ? undefined : { y: [0, -6, 0], rotate: [0, -0.6, 0, 0.6, 0] }}
+                  transition={{ duration: 5.8, delay: 0.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="p-8 rounded-3xl bg-stone-50 border border-stone-100 h-full"
+                >
+                  <h4 className="text-lg font-bold mb-3 uppercase tracking-widest">Visión</h4>
+                  <p className="text-stone-500 text-sm leading-relaxed">Ser el referente global de arquitectura sustentable y de lujo accesible.</p>
+                </motion.div>
               </motion.div>
             </div>
           </div>
@@ -1479,6 +1508,7 @@ const BackgroundElements = () => {
 const ProjectCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion() ?? false;
   
   const itemsPerPage = typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 3;
   const maxIndex = CIRCULAR_PROJECT_IMAGES.length - itemsPerPage;
@@ -1542,25 +1572,30 @@ const ProjectCarousel = () => {
               transition={{ type: "spring", stiffness: 80, damping: 20 }}
               className="flex"
             >
-              {CIRCULAR_PROJECT_IMAGES.map((item) => (
+              {CIRCULAR_PROJECT_IMAGES.map((item, idx) => (
                 <div key={item.id} className="min-w-full md:min-w-[33.333%] flex justify-center px-4">
                   <motion.div
-                    whileHover={{ scale: 1.05, y: -10 }}
-                    onClick={() => navigate('/proyectos', { state: { openProjectId: item.id } })}
-                    className="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] cursor-pointer relative group bg-stone-200"
+                    animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], rotate: [0, 0.9, 0, -0.9, 0] }}
+                    transition={{ duration: 4.8 + (idx % 3) * 0.6, delay: (idx % 3) * 0.45, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    <img 
-                      src={item.url} 
-                      alt={item.title} 
-                      width={800}
-                      height={800}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-all duration-500 ease-in-out"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-stone-900/40">
-                      <span className="text-white font-black uppercase tracking-[0.2em] text-[9px] transform translate-y-4 group-hover:translate-y-0 transition-transform">Ver {item.id}</span>
-                    </div>
+                    <motion.div
+                      whileHover={{ scale: 1.05, y: -10 }}
+                      onClick={() => navigate('/proyectos', { state: { openProjectId: item.id } })}
+                      className="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] cursor-pointer relative group bg-stone-200"
+                    >
+                      <img 
+                        src={item.url} 
+                        alt={item.title} 
+                        width={800}
+                        height={800}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-all duration-500 ease-in-out"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-stone-900/40">
+                        <span className="text-white font-black uppercase tracking-[0.2em] text-[9px] transform translate-y-4 group-hover:translate-y-0 transition-transform">Ver {item.id}</span>
+                      </div>
+                    </motion.div>
                   </motion.div>
                 </div>
               ))}
